@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ownwire: οι ιδέες σου, πάντα online</title>
+<meta name="description" content="Γράψε μια ιδέα μία φορά. Το ownwire την προσαρμόζει σε κάθε δίκτυο, εσύ την εγκρίνεις, και συνεχίζει να δημοσιεύεται για μήνες.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://ownwire.app/el/">
+<link rel="alternate" hreflang="en" href="https://ownwire.app/">
+<link rel="alternate" hreflang="tr" href="https://ownwire.app/tr/">
+<link rel="alternate" hreflang="el" href="https://ownwire.app/el/">
+<link rel="alternate" hreflang="x-default" href="https://ownwire.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ownwire">
+<meta property="og:url" content="https://ownwire.app/el/">
+<meta property="og:title" content="Οι ιδέες σου, πάντα online.">
+<meta property="og:description" content="Γράψε μία φορά. Να είσαι παντού. Το ownwire προσαρμόζει την ιδέα σου σε κάθε δίκτυο, εσύ την εγκρίνεις, και συνεχίζει να δημοσιεύεται για μήνες.">
+<meta property="og:image" content="https://ownwire.app/share-el.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ownwire. Οι ιδέες σου, πάντα online.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header>
+  <a class="mark" href="#top" aria-label="ownwire, αρχή της σελίδας"><b>own</b><span>wire</span></a>
+  <nav class="page" aria-label="Σελίδα"><a href="#approve">Δοκίμασε</a><a href="#pricing">Τιμές</a><a href="#questions">Ερωτήσεις</a></nav>
+  <nav class="langs" aria-label="Γλώσσα"><a href="/" lang="en" hreflang="en" aria-label="English">EN</a><a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="/el/" lang="el" hreflang="el" aria-label="Ελληνικά" aria-current="page">EL</a></nav>
+  <a class="btn" href="#join"><span class="wide">Μπες από τους πρώτους</span><span class="slim">Μπες</span></a>
+</header>
+
+<main id="main">
+<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
+
+<section class="hero" id="top">
+  <h1>Οι ιδέες σου, πάντα&nbsp;online.</h1>
+  <p class="lead">Γράψε μια ιδέα. Το <span class="name"><b>own</b>wire</span> την προσαρμόζει σε κάθε δίκτυο, εσύ την εγκρίνεις, και συνεχίζει να δημοσιεύεται για μήνες.</p>
+  <p class="acts"><a class="btn" href="#join">Μπες από τους πρώτους</a><a class="link" href="#pricing">Από $5 τον μήνα</a></p>
+  <ul class="nets" id="nets"></ul>
+</section>
+
+<section id="approve" class="try" data-side="l">
+  <div class="say">
+    <h2>Εγκρίνεις κάθε λέξη.</h2>
+    <p class="lead">Δύο κείμενα να διαβάσεις. Εννέα αναρτήσεις έτοιμες.</p>
+    <p class="fine">Δοκίμασέ το. Το demo δεν δημοσιεύει τίποτα.</p>
+  </div>
+  <div class="app" id="demo" role="group" aria-label="Demo: έγκρινε μια ανάρτηση">
+    <div class="ideas" id="ideas" role="group" aria-label="Διάλεξε μια ιδέα"></div>
+    <div class="forms" id="forms" role="group" aria-label="Διάλεξε κείμενο"></div>
+    <div id="card"></div>
+    <div class="queue"><div class="qhead"><b id="qtitle">Σειρά</b><button id="skip" type="button" class="quiet">+1 εβδομάδα</button></div><ol id="queue"></ol></div>
+    <p class="live" id="live" role="status"></p>
+  </div>
+</section>
+
+<section id="week" data-side="r">
+  <h2>Λίγες ιδέες γεμίζουν την εβδομάδα σου.</h2>
+  <div class="slide"><label for="pace">Νέες ιδέες την εβδομάδα</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
+  <div class="cal" id="cal"></div>
+  <p class="fine">Ενδεικτική εβδομάδα σε πέντε δίκτυα.</p>
+</section>
+
+<section class="red">
+  <h2>Γράψε μία φορά. Να είσαι παντού.</h2>
+</section>
+
+<section id="said" data-side="l">
+  <h2>Σημειώνει ό,τι δεν είπες ποτέ.</h2>
+  <div class="pair">
+    <figure><figcaption>Η σημείωσή σου</figcaption>
+      <p>Μίλησα χθες βράδυ στη συνάντηση για το design. Βασικό μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Καλές ερωτήσεις μετά.</p></figure>
+    <figure class="draft"><figcaption>Το προσχέδιο</figcaption>
+      <p>Χθες βράδυ μίλησα σε <button type="button" class="flag" data-why="Αριθμός: η σημείωσή σου δεν λέει πόσα άτομα ήρθαν.">200</button> άτομα στη συνάντηση για το design. Το βασικό μου μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Οι πελάτες αποφασίζουν <button type="button" class="flag" data-why="Αριθμός: δεν υπάρχει τέτοιο ποσοστό στη σημείωσή σου.">40%</button> πιο γρήγορα. Οι διαφάνειες: <button type="button" class="flag" data-why="Σύνδεσμος: αυτή η διεύθυνση δεν υπάρχει στη σημείωσή σου.">myslides.example</button></p>
+      <p class="why" id="why" role="status">Πάτησε ένα κόκκινο σημείο για να δεις γιατί.</p></figure>
+  </div>
+</section>
+
+<section id="today" class="shot" data-side="r">
+  <h2>Αληθινό, και ανοιχτού κώδικα.</h2>
+  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="Η οθόνη ελέγχου της εφαρμογής ownwire, στα αγγλικά: μια ιδέα με ξεχωριστά κείμενα για το Mastodon και το Threads, και ένα κόκκινο κουμπί που εγκρίνει τέσσερις αναρτήσεις"></picture>
+  <p class="fine">Η εφαρμογή με το παλιό της όνομα, Darkwire. <a href="https://github.com/bparlan/darkwire">Ο κώδικας στο GitHub</a></p>
+</section>
+
+<section id="pricing" class="white" data-side="r">
+  <h2>Από $5 τον μήνα.</h2>
+  <p class="lead">Αυτές είναι οι τιμές που σχεδιάζουμε. Η εγγραφή στη λίστα είναι δωρεάν.</p>
+  <fieldset class="bill"><legend>Χρέωση</legend>
+    <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>Μηνιαία</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>Ετήσια, 20% λιγότερο</span></label></fieldset>
+  <div class="plans" id="plans"></div>
+  <p class="cap">Χωρίς εκπλήξεις στον λογαριασμό. Όταν τελειώσουν τα προσχέδια AI, αναλαμβάνουν απλά πρότυπα.</p>
+  <div class="self"><h3>Τρέξ’ το μόνος σου με $0</h3><p>Όλες οι λειτουργίες, στον δικό σου υπολογιστή. Χρειάζεται να ξέρεις από τερματικό.</p><a class="btn line" href="https://github.com/bparlan/darkwire">Πάρε τον κώδικα</a></div>
+</section>
+
+<section id="questions" data-side="l">
+  <h2>Πριν μπεις.</h2>
+  <div class="faq">
+    <details open><summary>Μπορώ να το χρησιμοποιήσω τώρα;</summary><p>Στον δικό σου υπολογιστή, ναι. Η έκδοση που θα φιλοξενούμε εμείς ετοιμάζεται, και πρώτοι θα μπουν όσοι είναι στη λίστα.</p></details>
+    <details><summary>Ποια δίκτυα;</summary><p>LinkedIn, X, σελίδες Facebook, Bluesky, Mastodon, Threads, Farcaster, Nostr και Lens. Στα τρία πρώτα η δημοσίευση γίνεται μέσω του δικού σου λογαριασμού Buffer. Δεν έχει αποφασιστεί ακόμα ποια θα ανοίξουν πρώτα στην έκδοση που θα φιλοξενούμε.</p></details>
+    <details><summary>Ποιες γλώσσες;</summary><p>Τα μενού της εφαρμογής είναι προς το παρόν στα αγγλικά. Η βοήθεια στο γράψιμο ξέρει αγγλικά και τουρκικά. Τα ελληνικά είναι στα σχέδιά μας.</p></details>
+    <details><summary>Δημοσιεύει μόνη της η AI;</summary><p>Όχι. Προτείνει, και εσύ εγκρίνεις. Υπάρχει αυτόματη λειτουργία, αλλά μένει κλειστή μέχρι να την ανοίξεις εσύ.</p></details>
+    <details><summary>Για ποιους δεν είναι;</summary><p>Για ομάδες με κοινούς λογαριασμούς, και για όποιον χρειάζεται Instagram, TikTok ή εφαρμογή για κινητό.</p></details>
+  </div>
+</section>
+
+<section id="join" class="join" data-side="l">
+  <h2>Φέρε μια ιδέα.</h2>
+  <div class="ask">
+    <label for="plan">Πρόγραμμα</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">Στον υπολογιστή μου</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app">Γράψου με email</a>
+    <p class="fine">Ανοίγει το email σου με ένα σύντομο έτοιμο μήνυμα. Ή γράψε μας στο <a href="mailto:hello@ownwire.app">hello@ownwire.app</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="/el/privacy.html">Απόρρητο</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">Πηγαίος κώδικας</a><a href="#top">Πάνω</a></p></footer>
+<script type="application/json" id="t">{"fbpage": "Σελίδα Facebook", "short": "Σύντομο", "long": "Μεγάλο", "approved_s": "εγκρίθηκε", "dropped_s": "απορρίφθηκε", "ideas": [{"t": "Η ερώτηση πριν από κάθε προσφορά", "short": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΑν η απάντηση είναι «τίποτα σπουδαίο», τους λέω να κρατήσουν τα λεφτά τους.", "long": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΜερικές φορές η απάντηση είναι «τίποτα σπουδαίο». Τότε τους λέω να κρατήσουν τα λεφτά τους και χωρίζουμε φιλικά.\n\nΔύο από αυτούς γύρισαν αργότερα, με ένα έργο που είχε σημασία."}, {"t": "Γιατί η τιμή μου είναι δημόσια", "short": "Η ημερήσια τιμή μου είναι στο site μου. Τώρα μου γράφουν λιγότεροι.\n\nΣχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.", "long": "Έβαλα την ημερήσια τιμή μου στο site μου, και τώρα μου γράφουν λιγότεροι.\n\nΑυτός ήταν ο σκοπός. Σχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.\n\nΑν κρύβεις την τιμή σου, αναρωτήσου από ποιον την κρύβεις."}, {"t": "Μία σελίδα αντί για διαφάνειες", "short": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα: πρόβλημα, σχέδιο, τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες.", "long": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα.\n\nΤο πρόβλημα, με τα λόγια του πελάτη. Το σχέδιο, σε πέντε γραμμές. Η τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες. Κάποιος ρώτησε μόνο αν μπορεί να χρησιμοποιήσει κι αυτός τη σελίδα."}], "days": ["Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ", "Κυρ"], "save": "Αποθήκευση", "cancel": "Άκυρο", "edit": "Αλλαγή", "drop": "Απόρριψη", "undo": "Αναίρεση", "again": "Από την αρχή", "write": "Γράψε πρώτα κάτι.", "over": "Πολύ μεγάλο για: {x}. Μίκρυνέ το για να αποθηκευτεί.", "revoked": "Άλλαξες το κείμενο, οπότε η έγκριση δεν ισχύει πια. Έγκρινέ το ξανά.", "saved": "Το κείμενο αποθηκεύτηκε.", "posted_ok": "Δημοσιεύτηκε λέξη προς λέξη", "posted_no": "Δεν δημοσιεύτηκε", "approve": "Έγκρινε {n} αναρτήσεις", "queued": "{n} αναρτήσεις μπήκαν στη σειρά.", "next_short": " Επόμενο: το σύντομο κείμενο.", "next_long": " Επόμενο: το μεγάλο κείμενο.", "dropped_say": "Απορρίφθηκε. Αυτό το κείμενο δεν θα δημοσιευτεί.", "dropped": "Απορρίφθηκε", "approved": "Εγκρίθηκε", "back": "Ξανά για έλεγχο.", "queue": "Σειρά", "q_posted": "Δημοσιεύτηκαν {n}", "q_in": "{n} στη σειρά", "posted": "Έγινε", "empty": "Άδεια. Μπαίνουν μόνο εγκεκριμένα κείμενα.", "done": "Μία μία, και η καθεμία επιβεβαιώνεται από τον δικό της σύνδεσμο.", "pace1": "1 ιδέα, {p} αναρτήσεις", "pace": "{n} ιδέες, {p} αναρτήσεις", "idea": "ιδέα", "plans": [["Πέντε δίκτυα", "60 προσχέδια AI τον μήνα", "Έλεγχος, πρόγραμμα, εικόνες"], ["Όλα τα δίκτυα που φιλοξενούμε", "200 προσχέδια AI τον μήνα", "Εισερχόμενα και αποτελέσματα"], ["Όλα όσα έχει το Pro", "500 προσχέδια AI τον μήνα", "Άρθρα στο δικό σου site"]], "per": "τον μήνα", "per_y": "τον μήνα, ${y} τον χρόνο", "choose": "Διάλεξε {x}", "m_subject": "Πρώιμη πρόσβαση: {x}", "m_body": "Γεια,\n\nβάλτε με στη λίστα για πρώιμη πρόσβαση.\nΠρόγραμμα: {x}\n", "m_y": ", ετήσια χρέωση", "m_m": ", μηνιαία χρέωση"}</script>
+<script src="/app.js"></script>
+</body>
+</html>

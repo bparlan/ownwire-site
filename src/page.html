@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="{{code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://ownwire.app{{url}}">
+{{alternates}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ownwire">
+<meta property="og:url" content="https://ownwire.app{{url}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_desc}}">
+<meta property="og:image" content="https://ownwire.app{{share}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ownwire. {{og_title}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header>
+  <a class="mark" href="#top" aria-label="{{top}}"><b>own</b><span>wire</span></a>
+  <nav class="page" aria-label="{{nav}}"><a href="#approve">{{nav_try}}</a><a href="#pricing">{{nav_price}}</a><a href="#questions">{{nav_faq}}</a></nav>
+  {{switch}}
+  <a class="btn" href="#join"><span class="wide">{{join}}</span><span class="slim">{{join_short}}</span></a>
+</header>
+
+<main id="main">
+<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
+
+<section class="hero" id="top">
+  <h1>{{h1}}</h1>
+  <p class="lead">{{lead}}</p>
+  <p class="acts"><a class="btn" href="#join">{{join}}</a><a class="link" href="#pricing">{{from}}</a></p>
+  <ul class="nets" id="nets"></ul>
+</section>
+
+<section id="approve" class="try" data-side="l">
+  <div class="say">
+    <h2>{{try_h}}</h2>
+    <p class="lead">{{try_lead}}</p>
+    <p class="fine">{{try_fine}}</p>
+  </div>
+  <div class="app" id="demo" role="group" aria-label="{{demo_label}}">
+    <div class="ideas" id="ideas" role="group" aria-label="{{ideas_label}}"></div>
+    <div class="forms" id="forms" role="group" aria-label="{{forms_label}}"></div>
+    <div id="card"></div>
+    <div class="queue"><div class="qhead"><b id="qtitle">{{queue}}</b><button id="skip" type="button" class="quiet">{{skip_week}}</button></div><ol id="queue"></ol></div>
+    <p class="live" id="live" role="status"></p>
+  </div>
+</section>
+
+<section id="week" data-side="r">
+  <h2>{{week_h}}</h2>
+  <div class="slide"><label for="pace">{{pace}}</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
+  <div class="cal" id="cal"></div>
+  <p class="fine">{{week_fine}}</p>
+</section>
+
+<section class="red">
+  <h2>{{slogan}}</h2>
+</section>
+
+<section id="said" data-side="l">
+  <h2>{{said_h}}</h2>
+  <div class="pair">
+    <figure><figcaption>{{note}}</figcaption>
+      <p>{{note_text}}</p></figure>
+    <figure class="draft"><figcaption>{{draft}}</figcaption>
+      <p>{{draft_text}}</p>
+      <p class="why" id="why" role="status">{{why}}</p></figure>
+  </div>
+</section>
+
+<section id="today" class="shot" data-side="r">
+  <h2>{{real_h}}</h2>
+  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="{{shot_alt}}"></picture>
+  <p class="fine">{{shot_fine}} <a href="https://github.com/bparlan/darkwire">{{github}}</a></p>
+</section>
+
+<section id="pricing" class="white" data-side="r">
+  <h2>{{price_h}}</h2>
+  <p class="lead">{{price_lead}}</p>
+  <fieldset class="bill"><legend>{{billing}}</legend>
+    <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>{{monthly}}</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>{{yearly}}</span></label></fieldset>
+  <div class="plans" id="plans"></div>
+  <p class="cap">{{cap}}</p>
+  <div class="self"><h3>{{self_h}}</h3><p>{{self_p}}</p><a class="btn line" href="https://github.com/bparlan/darkwire">{{code_btn}}</a></div>
+</section>
+
+<section id="questions" data-side="l">
+  <h2>{{faq_h}}</h2>
+  <div class="faq">
+{{faq}}
+  </div>
+</section>
+
+<section id="join" class="join" data-side="l">
+  <h2>{{join_h}}</h2>
+  <div class="ask">
+    <label for="plan">{{plan}}</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">{{self_plan}}</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app">{{mail_btn}}</a>
+    <p class="fine">{{mail_fine}}</p>
+  </div>
+</section>
+</main>
+
+<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="{{url}}privacy.html">{{privacy}}</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">{{source}}</a><a href="#top">{{back}}</a></p></footer>
+<script type="application/json" id="t">{{app}}</script>
+<script src="/app.js"></script>
+</body>
+</html>

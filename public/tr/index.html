@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ownwire: fikirlerin hep çevrimiçi</title>
+<meta name="description" content="Bir fikri bir kez yaz. ownwire onu her ağa uyarlasın, sen onayla, aylarca paylaşılmaya devam etsin.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://ownwire.app/tr/">
+<link rel="alternate" hreflang="en" href="https://ownwire.app/">
+<link rel="alternate" hreflang="tr" href="https://ownwire.app/tr/">
+<link rel="alternate" hreflang="el" href="https://ownwire.app/el/">
+<link rel="alternate" hreflang="x-default" href="https://ownwire.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ownwire">
+<meta property="og:url" content="https://ownwire.app/tr/">
+<meta property="og:title" content="Fikirlerin hep çevrimiçi.">
+<meta property="og:description" content="Bir kez yaz. Her yerde var ol. ownwire fikrini her ağa uyarlar, sen onaylarsın, o da aylarca paylaşmaya devam eder.">
+<meta property="og:image" content="https://ownwire.app/share-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ownwire. Fikirlerin hep çevrimiçi.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header>
+  <a class="mark" href="#top" aria-label="ownwire, sayfanın başı"><b>own</b><span>wire</span></a>
+  <nav class="page" aria-label="Sayfa"><a href="#approve">Dene</a><a href="#pricing">Fiyatlar</a><a href="#questions">Sorular</a></nav>
+  <nav class="langs" aria-label="Dil"><a href="/" lang="en" hreflang="en" aria-label="English">EN</a><a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="page">TR</a><a href="/el/" lang="el" hreflang="el" aria-label="Ελληνικά">EL</a></nav>
+  <a class="btn" href="#join"><span class="wide">Erken erişime katıl</span><span class="slim">Katıl</span></a>
+</header>
+
+<main id="main">
+<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
+
+<section class="hero" id="top">
+  <h1>Fikirlerin hep&nbsp;çevrimiçi.</h1>
+  <p class="lead">Bir fikir yaz. <span class="name"><b>own</b>wire</span> onu her ağa uyarlasın, sen onayla, aylarca paylaşılmaya devam etsin.</p>
+  <p class="acts"><a class="btn" href="#join">Erken erişime katıl</a><a class="link" href="#pricing">Aylık 5 dolardan başlıyor</a></p>
+  <ul class="nets" id="nets"></ul>
+</section>
+
+<section id="approve" class="try" data-side="l">
+  <div class="say">
+    <h2>Her kelimeyi sen onaylarsın.</h2>
+    <p class="lead">Okuyacağın iki metin. Hazır dokuz gönderi.</p>
+    <p class="fine">Dene. Bu demo hiçbir şey paylaşmaz.</p>
+  </div>
+  <div class="app" id="demo" role="group" aria-label="Demo: bir gönderiyi onayla">
+    <div class="ideas" id="ideas" role="group" aria-label="Örnek bir fikir seç"></div>
+    <div class="forms" id="forms" role="group" aria-label="Bir metin seç"></div>
+    <div id="card"></div>
+    <div class="queue"><div class="qhead"><b id="qtitle">Sıra</b><button id="skip" type="button" class="quiet">Bir hafta atla</button></div><ol id="queue"></ol></div>
+    <p class="live" id="live" role="status"></p>
+  </div>
+</section>
+
+<section id="week" data-side="r">
+  <h2>Birkaç fikir haftanı doldurur.</h2>
+  <div class="slide"><label for="pace">Haftada yeni fikir</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
+  <div class="cal" id="cal"></div>
+  <p class="fine">Beş ağda örnek bir hafta.</p>
+</section>
+
+<section class="red">
+  <h2>Bir kez yaz. Her&nbsp;yerde var&nbsp;ol.</h2>
+</section>
+
+<section id="said" data-side="l">
+  <h2>Söylemediğin şeyi işaretler.</h2>
+  <div class="pair">
+    <figure><figcaption>Senin notun</figcaption>
+      <p>Dün akşam tasarım buluşmasında konuştum. Ana fikir: fiyatını ilk sayfaya koy. Sonunda güzel sorular geldi.</p></figure>
+    <figure class="draft"><figcaption>Taslak</figcaption>
+      <p>Dün akşam tasarım buluşmasında <button type="button" class="flag" data-why="Sayı: notunda kaç kişinin geldiği yazmıyor.">200</button> kişiye konuştum. Ana fikrim: fiyatını ilk sayfaya koy. Müşteriler <button type="button" class="flag" data-why="Sayı: notunda böyle bir rakam yok.">%40</button> daha hızlı karar veriyor. Slaytlar: <button type="button" class="flag" data-why="Bağlantı: notunda bu adres yok.">myslides.example</button></p>
+      <p class="why" id="why" role="status">Nedenini görmek için kırmızı bir yere dokun.</p></figure>
+  </div>
+</section>
+
+<section id="today" class="shot" data-side="r">
+  <h2>Gerçek ve açık kaynak.</h2>
+  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="ownwire uygulamasının İngilizce inceleme ekranı: bir fikir, Mastodon ve Threads için ayrı metinler ve dört gönderiyi onaylayan kırmızı bir düğme"></picture>
+  <p class="fine">Uygulama, eski adı Darkwire ile. <a href="https://github.com/bparlan/darkwire">Kod GitHub’da</a></p>
+</section>
+
+<section id="pricing" class="white" data-side="r">
+  <h2>Ayda 5 dolardan başlar.</h2>
+  <p class="lead">Planlanan fiyatlar. Erken erişim listesine katılmak ücretsiz.</p>
+  <fieldset class="bill"><legend>Ödeme</legend>
+    <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>Aylık</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>Yıllık, %20 indirimli</span></label></fieldset>
+  <div class="plans" id="plans"></div>
+  <p class="cap">Sürpriz fatura yok. Yapay zekâ taslakları bitince basit şablonlar devreye girer.</p>
+  <div class="self"><h3>Kendin çalıştır, 0 dolar</h3><p>Bütün özellikler, kendi bilgisayarında. Terminal kullanmayı biliyor olman gerekir.</p><a class="btn line" href="https://github.com/bparlan/darkwire">Kodu al</a></div>
+</section>
+
+<section id="questions" data-side="l">
+  <h2>Katılmadan önce.</h2>
+  <div class="faq">
+    <details open><summary>Şimdi kullanabilir miyim?</summary><p>Kendi bilgisayarında, evet. Bizim barındıracağımız sürüm hazırlanıyor; önce erken erişim listesindekiler girecek.</p></details>
+    <details><summary>Hangi ağlar?</summary><p>LinkedIn, X, Facebook Sayfaları, Bluesky, Mastodon, Threads, Farcaster, Nostr ve Lens. İlk üçü senin kendi Buffer hesabın üzerinden paylaşır. Barındırılan sürümde önce hangilerinin açılacağı henüz belli değil.</p></details>
+    <details><summary>Hangi diller?</summary><p>Uygulamanın menüleri şimdilik İngilizce. Yazma desteği İngilizce ve Türkçe biliyor. Yunanca planlanıyor.</p></details>
+    <details><summary>Yapay zekâ kendi başına paylaşır mı?</summary><p>Hayır. O önerir, sen onaylarsın. Otomatik bir mod var, ama sen açana kadar kapalı kalır.</p></details>
+    <details><summary>Kimler için değil?</summary><p>Ortak hesap kullanan ekipler ve Instagram, TikTok ya da mobil uygulama isteyenler için değil.</p></details>
+  </div>
+</section>
+
+<section id="join" class="join" data-side="l">
+  <h2>Bir fikirle gel.</h2>
+  <div class="ask">
+    <label for="plan">Plan</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">Kendin barındır</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app">E-postayla katıl</a>
+    <p class="fine">E-posta uygulamanda kısa, hazır bir mesaj açılır. İstersen doğrudan yaz: <a href="mailto:hello@ownwire.app">hello@ownwire.app</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="/tr/privacy.html">Gizlilik</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">Kaynak kod</a><a href="#top">Başa dön</a></p></footer>
+<script type="application/json" id="t">{"fbpage": "Facebook Sayfası", "short": "Kısa metin", "long": "Uzun metin", "approved_s": "onaylı", "dropped_s": "elendi", "ideas": [{"t": "Her tekliften önceki soru", "short": "Teklif yazmadan önce tek bir soru sorarım: hiçbir şey yapmazsan ne olur?\n\nCevap “pek bir şey olmaz” ise, paran cebinde kalsın derim.", "long": "Teklif yazmadan önce tek bir soru sorarım: hiçbir şey yapmazsan ne olur?\n\nBazen cevap “pek bir şey olmaz” oluyor. O zaman paran cebinde kalsın derim ve dostça ayrılırız.\n\nO insanlardan ikisi sonradan geri geldi, bu kez gerçekten önemli bir projeyle."}, {"t": "Günlük ücretim neden açık", "short": "Günlük ücretim web sitemde yazıyor. Artık bana daha az kişi yazıyor.\n\nYazanların neredeyse hepsinin bütçesi var; ilk görüşmede işi konuşuyoruz.", "long": "Günlük ücretimi web siteme koydum ve artık bana daha az kişi yazıyor.\n\nAmaç da buydu. Yazanların neredeyse hepsinin bütçesi var, ilk görüşmede doğrudan işi konuşuyoruz.\n\nFiyatını gizliyorsan, kimden gizlediğini bir düşün."}, {"t": "Tek sayfa sunumdan iyidir", "short": "Son üç projemde tek bir sayfayla anlaştık: sorun, plan, fiyat.\n\nKimse slaytları sormadı.", "long": "Son üç projemde tek bir sayfayla anlaştık.\n\nSorun, müşterinin kendi sözleriyle. Plan, beş satırda. Ve fiyat.\n\nKimse slaytları sormadı. Bir kişi sayfayı kendisi de kullanabilir mi diye sordu."}], "days": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"], "save": "Metni kaydet", "cancel": "Vazgeç", "edit": "Düzenle", "drop": "Ele", "undo": "Geri al", "again": "Baştan başla", "write": "Önce bir şeyler yaz.", "over": "{x} için çok uzun. Kaydetmek için kısalt.", "revoked": "Metni değiştirdin, bu yüzden onayı kalktı. Yeniden onayla.", "saved": "Metin kaydedildi.", "posted_ok": "Kelimesi kelimesine paylaşıldı", "posted_no": "Paylaşılmadı", "approve": "{n} gönderiyi onayla", "queued": "{n} gönderi sırada.", "next_short": " Şimdi kısa metin.", "next_long": " Şimdi uzun metin.", "dropped_say": "Elendi. Bu metin paylaşılmayacak.", "dropped": "Elendi", "approved": "Onaylandı", "back": "Yeniden incelemede.", "queue": "Sıra", "q_posted": "{n} paylaşıldı", "q_in": "Sırada {n} gönderi", "posted": "Paylaşıldı", "empty": "Boş. Buraya yalnızca onaylı metinler girer.", "done": "Teker teker, her biri kendi bağlantısıyla doğrulandı.", "pace1": "1 fikir, {p} gönderi", "pace": "{n} fikir, {p} gönderi", "idea": "fikir", "plans": [["Beş ağ", "Ayda 60 yapay zekâ taslağı", "İnceleme, takvim, görseller"], ["Barındırılan bütün ağlar", "Ayda 200 yapay zekâ taslağı", "Gelen kutusu ve sonuçlar"], ["Pro’daki her şey", "Ayda 500 yapay zekâ taslağı", "Kendi web sitende yazılar"]], "per": "aylık", "per_y": "aylık, yılda ${y} ödenir", "choose": "{x} seç", "m_subject": "Erken erişim: {x}", "m_body": "Merhaba,\n\nbeni erken erişim listesine ekler misin?\nPlan: {x}\n", "m_y": ", yıllık ödeme", "m_m": ", aylık ödeme"}</script>
+<script src="/app.js"></script>
+</body>
+</html>

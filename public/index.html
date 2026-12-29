@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ownwire: your ideas never log off</title>
+<meta name="description" content="Write an idea once. ownwire shapes it for every network, you approve it, and it keeps posting for months.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://ownwire.app/">
+<link rel="alternate" hreflang="en" href="https://ownwire.app/">
+<link rel="alternate" hreflang="tr" href="https://ownwire.app/tr/">
+<link rel="alternate" hreflang="el" href="https://ownwire.app/el/">
+<link rel="alternate" hreflang="x-default" href="https://ownwire.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ownwire">
+<meta property="og:url" content="https://ownwire.app/">
+<meta property="og:title" content="Your ideas never log off.">
+<meta property="og:description" content="Write once. Exist everywhere. ownwire shapes your idea for every network, you approve it, and it keeps posting for months.">
+<meta property="og:image" content="https://ownwire.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ownwire. Your ideas never log off.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#top" aria-label="ownwire, top of page"><b>own</b><span>wire</span></a>
+  <nav class="page" aria-label="Page"><a href="#approve">Try it</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <nav class="langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="/el/" lang="el" hreflang="el" aria-label="Ελληνικά">EL</a></nav>
+  <a class="btn" href="#join"><span class="wide">Join early access</span><span class="slim">Join</span></a>
+</header>
+
+<main id="main">
+<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
+
+<section class="hero" id="top">
+  <h1>Your ideas never&nbsp;log&nbsp;off.</h1>
+  <p class="lead">Write an idea. <span class="name"><b>own</b>wire</span> shapes it for every network, you approve it, and it keeps posting for months.</p>
+  <p class="acts"><a class="btn" href="#join">Join early access</a><a class="link" href="#pricing">From $5 a month</a></p>
+  <ul class="nets" id="nets"></ul>
+</section>
+
+<section id="approve" class="try" data-side="l">
+  <div class="say">
+    <h2>You approve every word.</h2>
+    <p class="lead">Two texts to read. Nine posts ready.</p>
+    <p class="fine">Try it. The demo posts nothing.</p>
+  </div>
+  <div class="app" id="demo" role="group" aria-label="Demo: approve a post">
+    <div class="ideas" id="ideas" role="group" aria-label="Choose a sample idea"></div>
+    <div class="forms" id="forms" role="group" aria-label="Choose a text"></div>
+    <div id="card"></div>
+    <div class="queue"><div class="qhead"><b id="qtitle">Queue</b><button id="skip" type="button" class="quiet">Skip a week</button></div><ol id="queue"></ol></div>
+    <p class="live" id="live" role="status"></p>
+  </div>
+</section>
+
+<section id="week" data-side="r">
+  <h2>A few ideas fill your week.</h2>
+  <div class="slide"><label for="pace">New ideas a week</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
+  <div class="cal" id="cal"></div>
+  <p class="fine">Sample week on five networks.</p>
+</section>
+
+<section class="red">
+  <h2>Write once. Exist everywhere.</h2>
+</section>
+
+<section id="said" data-side="l">
+  <h2>It flags what you never said.</h2>
+  <div class="pair">
+    <figure><figcaption>Your note</figcaption>
+      <p>Spoke at the design meetup last night. Main point: put your price on the first page. Good questions after.</p></figure>
+    <figure class="draft"><figcaption>The draft</figcaption>
+      <p>Last night I spoke to <button type="button" class="flag" data-why="Number: your note doesn’t say how many people came.">200</button> people at the design meetup. My main point: put your price on the first page. Clients decide <button type="button" class="flag" data-why="Number: your note has no figure like this one.">40%</button> faster. Slides at <button type="button" class="flag" data-why="Link: your note doesn’t contain this address.">myslides.example</button></p>
+      <p class="why" id="why" role="status">Select a red part to see why.</p></figure>
+  </div>
+</section>
+
+<section id="today" class="shot" data-side="r">
+  <h2>Real, and open source.</h2>
+  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="The ownwire app’s Review screen: one idea with separate texts for Mastodon and Threads, each marked “Will be approved”, and a red button to approve four posts"></picture>
+  <p class="fine">The app under its old name, Darkwire. <a href="https://github.com/bparlan/darkwire">Get the code on GitHub</a></p>
+</section>
+
+<section id="pricing" class="white" data-side="r">
+  <h2>From $5 a month.</h2>
+  <p class="lead">Planned prices. Early access is free to join.</p>
+  <fieldset class="bill"><legend>Billing</legend>
+    <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>Monthly</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>Yearly, 20% less</span></label></fieldset>
+  <div class="plans" id="plans"></div>
+  <p class="cap">No surprise bills. When AI drafts run out, simple templates take over.</p>
+  <div class="self"><h3>Run it yourself for $0</h3><p>Every feature, on your own computer. You need to know your way around a terminal.</p><a class="btn line" href="https://github.com/bparlan/darkwire">Get the code</a></div>
+</section>
+
+<section id="questions" data-side="l">
+  <h2>Before you join.</h2>
+  <div class="faq">
+    <details open><summary>Can I use it now?</summary><p>Self-hosted, yes. The hosted version is being prepared, and the early-access list gets in first.</p></details>
+    <details><summary>Which networks?</summary><p>LinkedIn, X, Facebook Pages, Bluesky, Mastodon, Threads, Farcaster, Nostr and Lens. The first three post through your own Buffer account. Which ones open first in the hosted version is not decided yet.</p></details>
+    <details><summary>Which languages?</summary><p>The app’s menus are in English for now. Its writing help knows English and Turkish. Greek is planned.</p></details>
+    <details><summary>Does AI post on its own?</summary><p>No. It suggests, you approve. An automatic mode exists, but it stays off until you turn it on.</p></details>
+    <details><summary>Who is it not for?</summary><p>Teams with shared accounts, and anyone who needs Instagram, TikTok or a mobile app.</p></details>
+  </div>
+</section>
+
+<section id="join" class="join" data-side="l">
+  <h2>Bring one idea.</h2>
+  <div class="ask">
+    <label for="plan">Plan</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">Self-hosted</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app">Join by email</a>
+    <p class="fine">Opens your email app with a short message to send. Or write to <a href="mailto:hello@ownwire.app">hello@ownwire.app</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="/privacy.html">Privacy</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">Source code</a><a href="#top">Back to top</a></p></footer>
+<script type="application/json" id="t">{"fbpage": "Facebook Page", "short": "Short text", "long": "Long text", "approved_s": "approved", "dropped_s": "dropped", "ideas": [{"t": "The question before every proposal", "short": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nIf the answer is “not much”, I tell them to keep their money.", "long": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nSometimes the answer is “not much”. Then I tell them to keep their money, and we part as friends.\n\nTwo of those people came back later, with a project that mattered."}, {"t": "Why my day rate is public", "short": "My day rate is on my website. Fewer people write to me now.\n\nAlmost everyone who does has the budget, so the first call is about the work.", "long": "I put my day rate on my website, and fewer people write to me now.\n\nThat was the point. Almost everyone who does write has the budget, so our first call is about the work.\n\nIf you hide your price, ask yourself who you are hiding it from."}, {"t": "One page beats a deck", "short": "My last three projects were agreed on a single page: problem, plan, price.\n\nNobody asked for the slides.", "long": "My last three projects were agreed on a single page.\n\nThe problem, in the client’s own words. The plan, in five lines. The price.\n\nNobody asked for the slides. One person did ask if they could reuse the page."}], "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "save": "Save text", "cancel": "Cancel", "edit": "Edit", "drop": "Drop", "undo": "Undo", "again": "Start again", "write": "Write some text first.", "over": "Too long for {x}. Shorten it to save.", "revoked": "You changed the text, so its approval is gone. Approve it again.", "saved": "Text saved.", "posted_ok": "Posted word for word", "posted_no": "Not posted", "approve": "Approve {n} posts", "queued": "{n} posts are in the queue.", "next_short": " Next: the short text.", "next_long": " Next: the long text.", "dropped_say": "Dropped. This text will not be posted.", "dropped": "Dropped", "approved": "Approved", "back": "Back in review.", "queue": "Queue", "q_posted": "{n} posted", "q_in": "{n} in the queue", "posted": "Posted", "empty": "Empty. Only approved texts get in.", "done": "One at a time, each one confirmed by its own link.", "pace1": "1 idea, {p} posts", "pace": "{n} ideas, {p} posts", "idea": "idea", "plans": [["Five networks", "60 AI drafts a month", "Review, schedule, images"], ["Every hosted network", "200 AI drafts a month", "Inbox and results"], ["Everything in Pro", "500 AI drafts a month", "Articles on your own website"]], "per": "a month", "per_y": "a month, ${y} billed yearly", "choose": "Choose {x}", "m_subject": "Early access: {x}", "m_body": "Hi,\n\nplease add me to the early-access list.\nPlan: {x}\n", "m_y": ", billed yearly", "m_m": ", billed monthly"}</script>
+<script src="/app.js"></script>
+</body>
+</html>
