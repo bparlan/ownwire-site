@@ -22,29 +22,51 @@
 <meta property="og:image:alt" content="ownwire. {{og_title}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/markdown" href="/agent.md" title="Setup guide for AI agents">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
+{{symbols}}
 <header>
   <a class="mark" href="#top" aria-label="{{top}}"><b>own</b><span>wire</span></a>
-  <nav class="page" aria-label="{{nav}}"><a href="#approve">{{nav_try}}</a><a href="#pricing">{{nav_price}}</a><a href="#questions">{{nav_faq}}</a></nav>
+  <nav class="page" aria-label="{{nav}}"><a href="#agent">{{nav_agent}}</a><a href="#approve">{{nav_try}}</a><a href="#pricing">{{nav_price}}</a><a href="#questions">{{nav_faq}}</a></nav>
   {{switch}}
+  <a class="gh" href="https://github.com/bparlan/darkwire" aria-label="{{github}}"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
   <a class="btn" href="#join"><span class="wide">{{join}}</span><span class="slim">{{join_short}}</span></a>
 </header>
 
 <main id="main">
-<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
-
-<section class="hero" id="top">
-  <h1>{{h1}}</h1>
-  <p class="lead">{{lead}}</p>
-  <p class="acts"><a class="btn" href="#join">{{join}}</a><a class="link" href="#pricing">{{from}}</a></p>
-  <ul class="nets" id="nets"></ul>
+<section class="scene hero" id="top">
+  <div>
+    <h1>{{h1}}</h1>
+    <p class="lead">{{lead}}</p>
+    <p class="acts"><a class="btn" href="#join">{{join}}</a><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>{{hero_agent}}</a></p>
+  </div>
+  <div class="art" id="art" role="img" aria-label="{{art}}"></div>
 </section>
 
-<section id="approve" class="try" data-side="l">
+<section class="scene two" id="agent">
   <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-agent"/></svg>
+    <h2>{{agent_h}}</h2>
+    <p class="lead">{{agent_lead}}</p>
+    <div class="cmd">
+      <div class="tabs" id="tabs" role="group" aria-label="{{agent_tabs}}"><button type="button" data-run="claude" aria-pressed="true">Claude Code</button><button type="button" data-run="codex" aria-pressed="false">Codex</button><button type="button" data-run="" aria-pressed="false">{{agent_any}}</button></div>
+      <div class="copy"><code id="cmd" data-prompt="{{prompt}}">claude "{{prompt}}"</code><button type="button" id="copy" class="btn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyl" role="status">{{copy}}</span></button></div>
+    </div>
+    <p class="fine">{{agent_fine}} <a href="/agent.md">{{agent_read}}</a></p>
+  </div>
+  <div class="term" role="group" aria-label="{{term_label}}">
+    <ol class="meter" id="meter" aria-hidden="true"><li><svg class="i" aria-hidden="true"><use href="#i-term"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></li></ol>
+    <div class="log" id="log" role="log"></div>
+    <div class="turn" id="turn"></div>
+  </div>
+</section>
+
+<section class="scene two try" id="approve">
+  <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-approve"/></svg>
     <h2>{{try_h}}</h2>
     <p class="lead">{{try_lead}}</p>
     <p class="fine">{{try_fine}}</p>
@@ -58,19 +80,10 @@
   </div>
 </section>
 
-<section id="week" data-side="r">
-  <h2>{{week_h}}</h2>
-  <div class="slide"><label for="pace">{{pace}}</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
-  <div class="cal" id="cal"></div>
-  <p class="fine">{{week_fine}}</p>
-</section>
-
-<section class="red">
-  <h2>{{slogan}}</h2>
-</section>
-
-<section id="said" data-side="l">
+<section class="scene" id="said">
+  <svg class="sym" aria-hidden="true"><use href="#s-said"/></svg>
   <h2>{{said_h}}</h2>
+  <p class="lead">{{said_lead}}</p>
   <div class="pair">
     <figure><figcaption>{{note}}</figcaption>
       <p>{{note_text}}</p></figure>
@@ -80,41 +93,76 @@
   </div>
 </section>
 
-<section id="today" class="shot" data-side="r">
-  <h2>{{real_h}}</h2>
-  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="{{shot_alt}}"></picture>
-  <p class="fine">{{shot_fine}} <a href="https://github.com/bparlan/darkwire">{{github}}</a></p>
+<section class="scene" id="week">
+  <svg class="sym" aria-hidden="true"><use href="#s-week"/></svg>
+  <h2>{{week_h}}</h2>
+  <div class="slide"><label for="pace">{{pace}}</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
+  <div class="cal" id="cal"></div>
+  <p class="fine">{{week_fine}}</p>
 </section>
 
-<section id="pricing" class="white" data-side="r">
-  <h2>{{price_h}}</h2>
-  <p class="lead">{{price_lead}}</p>
+<section class="scene" id="more">
+  <svg class="sym" aria-hidden="true"><use href="#s-more"/></svg>
+  <h2>{{more_h}}</h2>
+  <ul class="tiles">
+<li><svg class="i" aria-hidden="true"><use href="#i-topic"/></svg><h3>{{t1}}</h3><p>{{d1}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg><h3>{{t2}}</h3><p>{{d2}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-ask"/></svg><h3>{{t3}}</h3><p>{{d3}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><h3>{{t4}}</h3><p>{{d4}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-page"/></svg><h3>{{t5}}</h3><p>{{d5}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><h3>{{t6}}</h3><p>{{d6}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><h3>{{t7}}</h3><p>{{d7}}</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><h3>{{t8}}</h3><p>{{d8}}</p></li>
+  </ul>
+  <p class="fine">{{more_fine}}</p>
+</section>
+
+<section class="scene two open" id="today">
+  <div class="say">
+    <a class="cat" href="https://github.com/bparlan/darkwire" aria-label="{{github}}"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+    <h2>{{real_h}}</h2>
+    <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>{{fact1}}</li><li><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>{{fact2}}</li><li><svg class="i" aria-hidden="true"><use href="#i-unlock"/></svg>{{fact3}}</li></ul>
+    <p class="acts"><a class="btn line" href="https://github.com/bparlan/darkwire">{{github}}<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a></p>
+  </div>
+  <figure><picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="{{shot_alt}}"></picture>
+  <figcaption class="fine">{{shot_fine}}</figcaption></figure>
+</section>
+
+<section class="scene white" id="pricing">
+  <div class="phead"><div><svg class="sym" aria-hidden="true"><use href="#s-price"/></svg><h2>{{price_h}}</h2><p class="lead">{{price_lead}}</p></div>
   <fieldset class="bill"><legend>{{billing}}</legend>
     <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>{{monthly}}</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>{{yearly}}</span></label></fieldset>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="{{plan}}"></div>
   <div class="plans" id="plans"></div>
   <p class="cap">{{cap}}</p>
-  <div class="self"><h3>{{self_h}}</h3><p>{{self_p}}</p><a class="btn line" href="https://github.com/bparlan/darkwire">{{code_btn}}</a></div>
+  <div class="self"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><div><h3>{{self_h}}</h3><p>{{self_p}}</p></div><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>{{hero_agent}}</a></div>
 </section>
 
-<section id="questions" data-side="l">
-  <h2>{{faq_h}}</h2>
+<section class="scene two" id="questions">
+  <div class="say"><svg class="sym" aria-hidden="true"><use href="#s-ask"/></svg><h2>{{faq_h}}</h2></div>
   <div class="faq">
 {{faq}}
   </div>
 </section>
 
-<section id="join" class="join" data-side="l">
-  <h2>{{join_h}}</h2>
+<section class="scene join red" id="join">
+  <h2>{{slogan}}</h2>
   <div class="ask">
-    <label for="plan">{{plan}}</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">{{self_plan}}</option></select>
-    <a class="btn" id="mail" href="mailto:hello@ownwire.app">{{mail_btn}}</a>
+    <h3>{{join_h}}</h3>
+    <label for="plan">{{plan}}</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option>Patron</option><option value="Self-hosted">{{self_plan}}</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>{{mail_btn}}</a>
     <p class="fine">{{mail_fine}}</p>
   </div>
 </section>
 </main>
 
-<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
-<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="{{url}}privacy.html">{{privacy}}</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">{{source}}</a><a href="#top">{{back}}</a></p></footer>
+<footer id="end"><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="sign"><a href="https://bparlan.com" rel="author" aria-label="{{made}}"><svg class="i" aria-hidden="true"><use href="#i-peace"/></svg></a></p>
+<p class="foot"><a href="{{url}}privacy.html">{{privacy}}</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>{{source}}</a><span>© 2027 <span class="name"><b>own</b>wire</span></span></p></footer>
+
+<nav class="rail" id="rail" aria-label="{{rail}}"></nav>
+<button type="button" class="next" id="next" aria-label="{{next}}" data-top="{{back}}"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><circle class="go" cx="28" cy="28" r="25" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
 <script type="application/json" id="t">{{app}}</script>
 <script src="/app.js"></script>
 </body>

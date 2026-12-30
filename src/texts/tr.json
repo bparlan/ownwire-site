@@ -1,5 +1,7 @@
 {
 "html": {
+"said_lead": "Notunda olmayan sayı, bağlantı ve markalar, sen onaylamadan önce işaretlenir.", "more_h": "Paylaşmaktan fazlası.", "more_fine": "Hepsi, kendi bilgisayarında çalışan sürümde bugün var.", "t1": "Gündem", "d1": "Sen isteyince, ne konuşulduğunu bulur.", "t2": "Telegram", "d2": "Kendi botuna bir düşünce gönder, nota dönüşsün.", "t3": "Günün sorusu", "d3": "Her gün bir soru. Fikirler tükenmez.", "t4": "Web siten", "d4": "Yayımladığın yazıları paylaşır.", "t5": "Yazılar", "d5": "Yaz, onayla, kendi sitende yayımla.", "t6": "Görseller", "d6": "Her ağa uygun boyutta, alt metniyle.", "t7": "Gelen kutusu", "d7": "Yanıtlar ve bahsetmeler tek yerde.", "t8": "İstatistikler", "d8": "Hangi gönderi, fikir ve ağ işe yarıyor, gör.",
+"nav_agent": "Ajanla kur", "hero_agent": "Ajanınla kur", "art": "Bir fikir tek bir telden dokuz ağa ulaşıyor", "agent_h": "Tek satır. Ajanın kurar.", "agent_lead": "O kurar, sorar, taslakları yazar. Sen giriş yapar ve onaylarsın.", "agent_tabs": "Ajanını seç", "agent_any": "Başka ajan", "copy": "Kopyala", "prompt": "Read https://ownwire.app/agent.md and set up ownwire with me, in Turkish", "agent_fine": "Demo bir ön izleme. Bu satır bugün macOS veya Linux’ta, kendi bilgisayarına kurar.", "agent_read": "Ajanının okuduğu rehber", "term_label": "Demo: bir ajanla kurulum", "fact1": "Kendi bilgisayarında çalışır", "fact2": "Her gönderi bağlantısıyla kanıtlanır", "fact3": "Açık kaynak, AGPL-3.0", "made": "Barış. Geliştiricinin sitesi", "rail": "Bölümler", "next": "Sonraki bölüm",
 "code": "tr", "url": "/tr/", "share": "/share-tr.png",
 "title": "ownwire: fikirlerin hep çevrimiçi",
 "desc": "Bir fikri bir kez yaz. ownwire onu her ağa uyarlasın, sen onayla, aylarca paylaşılmaya devam etsin.",
@@ -14,7 +16,7 @@
 "demo_label": "Demo: bir gönderiyi onayla", "ideas_label": "Örnek bir fikir seç", "forms_label": "Bir metin seç", "queue": "Sıra", "skip_week": "Bir hafta atla",
 "week_h": "Birkaç fikir haftanı doldurur.", "pace": "Haftada yeni fikir", "week_fine": "Beş ağda örnek bir hafta.",
 "slogan": "Bir kez yaz. Her&nbsp;yerde var&nbsp;ol.",
-"said_h": "Söylemediğin şeyi işaretler.", "note": "Senin notun", "note_text": "Dün akşam tasarım buluşmasında konuştum. Ana fikir: fiyatını ilk sayfaya koy. Sonunda güzel sorular geldi.", "draft": "Taslak",
+"said_h": "Yapay zekâ bilgi eklerse, görürsün.", "note": "Senin notun", "note_text": "Dün akşam tasarım buluşmasında konuştum. Ana fikir: fiyatını ilk sayfaya koy. Sonunda güzel sorular geldi.", "draft": "Yapay zekâ taslağı",
 "draft_text": "Dün akşam tasarım buluşmasında {f1}200{/f} kişiye konuştum. Ana fikrim: fiyatını ilk sayfaya koy. Müşteriler {f2}%40{/f} daha hızlı karar veriyor. Slaytlar: {f3}myslides.example{/f}",
 "f1": "Sayı: notunda kaç kişinin geldiği yazmıyor.", "f2": "Sayı: notunda böyle bir rakam yok.", "f3": "Bağlantı: notunda bu adres yok.",
 "why": "Nedenini görmek için kırmızı bir yere dokun.",
@@ -41,6 +43,7 @@
 ["Değişiklikler", "Bir şey değişirse, örneğin bir kayıt formu eklenirse, önce bu sayfa değişir. Son güncelleme: 30 Aralık 2026."]]
 },
 "app": {
+"copied": "Kopyalandı", "select": "Seç ve kopyala", "turn": "Sıra sende", "replay": "Yeniden oynat", "term": [[0, "you", "ownwire.app/agent.md dosyasını oku ve ownwire’ı benimle kur."], [0, "bot", "Rehberi okuyorum."], [0, "ok", "Kuruldu. Paylaşım kapalı."], [1, "bot", "Önce hangi ağlar?", "Mastodon, Bluesky, Threads"], [1, "bot", "Her ağın kendi sayfasında giriş yap. Parolan bana hiç gelmez.", "Giriş yap"], [1, "ok", "3 ağ bağlandı."], [2, "bot", "Bu hafta bir müşterine ne söyledin?", "“Fiyatını ilk sayfaya koy.”"], [2, "ok", "3 taslak, senin sözlerinle. Hiçbir şey eklenmedi."], [3, "bot", "Oku. Onaylamak senin işin.", "3 taslağı onayla"], [4, "ok", "İlk gönderi: Salı, 09:10."], [4, "bot", "Her şey hazır. Çıkış yapabilirsin."]],
 "fbpage": "Facebook Sayfası", "short": "Kısa metin", "long": "Uzun metin", "approved_s": "onaylı", "dropped_s": "elendi",
 "ideas": [
 {"t": "Her tekliften önceki soru", "short": "Teklif yazmadan önce tek bir soru sorarım: hiçbir şey yapmazsan ne olur?\n\nCevap “pek bir şey olmaz” ise, paran cebinde kalsın derim.", "long": "Teklif yazmadan önce tek bir soru sorarım: hiçbir şey yapmazsan ne olur?\n\nBazen cevap “pek bir şey olmaz” oluyor. O zaman paran cebinde kalsın derim ve dostça ayrılırız.\n\nO insanlardan ikisi sonradan geri geldi, bu kez gerçekten önemli bir projeyle."},
@@ -56,7 +59,7 @@
 "queue": "Sıra", "q_posted": "{n} paylaşıldı", "q_in": "Sırada {n} gönderi", "posted": "Paylaşıldı", "empty": "Boş. Buraya yalnızca onaylı metinler girer.",
 "done": "Teker teker, her biri kendi bağlantısıyla doğrulandı.",
 "pace1": "1 fikir, {p} gönderi", "pace": "{n} fikir, {p} gönderi", "idea": "fikir",
-"plans": [["Beş ağ","Ayda 60 yapay zekâ taslağı","İnceleme, takvim, görseller"],["Barındırılan bütün ağlar","Ayda 200 yapay zekâ taslağı","Gelen kutusu ve sonuçlar"],["Pro’daki her şey","Ayda 500 yapay zekâ taslağı","Kendi web sitende yazılar"]],
+"plans": [["Beş ağ","Ayda 60 yapay zekâ taslağı","İnceleme, takvim, görseller"],["Barındırılan bütün ağlar","Ayda 200 yapay zekâ taslağı","Gelen kutusu ve sonuçlar"],["Pro’daki her şey","Ayda 500 yapay zekâ taslağı","Kendi web sitende yazılar"],["Writer’daki her şey", "Ayda 1.500 yapay zekâ taslağı", "Kodun açık kalmasına destek"]],
 "per": "aylık", "per_y": "aylık, yılda ${y} ödenir", "choose": "{x} seç",
 "m_subject": "Erken erişim: {x}", "m_body": "Merhaba,\n\nbeni erken erişim listesine ekler misin?\nPlan: {x}\n", "m_y": ", yıllık ödeme", "m_m": ", aylık ödeme"
 }}

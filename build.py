@@ -46,12 +46,13 @@ for code, texts in LANGS.items():
     for n in "123":
         draft = draft.replace(f"{{f{n}}}", f'<button type="button" class="flag" data-why="{escape(t["f" + n])}">')
     faq = "\n".join(
-        f'    <details{" open" if n == 1 else ""}><summary>{t[f"q{n}"]}</summary><p>{t[f"a{n}"]}</p></details>'
+        f'    <details name="faq"{" open" if n == 1 else ""}><summary>{t[f"q{n}"]}</summary><p>{t[f"a{n}"]}</p></details>'
         for n in range(1, 6)
     )
     values = {k: rich(v) for k, v in t.items() if isinstance(v, str)} | {
         "draft_text": draft,
         "faq": faq,
+        "symbols": (ROOT / "src/symbols.svg").read_text("utf-8").strip(),
         "switch": switch(code, ""),
         "switch_p": switch(code, "privacy.html"),
         "alternates": alternates(""),

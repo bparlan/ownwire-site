@@ -25,29 +25,84 @@
 <meta property="og:image:alt" content="ownwire. Your ideas never log off.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/markdown" href="/agent.md" title="Setup guide for AI agents">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M2.5 4.5h19v15h-19zM6 9l3.500 3L6 15M12 15.500h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.500" cy="12" r="4.500"/><path d="M12 12h9.500v4M17.500 12v3"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4.500 3.500h15v11l-6 6h-9zM19.500 14.500h-6v6M8 8h8M8 11.500h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20.500 6.500"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l4 2.500"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15.500M5.500 13l6.500 6.500 6.500-6.500"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15.500M13 5.500l6.500 6.500-6.500 6.500"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500v10.500h12V9.500M10 20v-5.500h4V20"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><path d="M4.500 10.500h15v10h-15zM8 10.500V7a4 4 0 0 1 7.800-1.200M12 14v3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 7.500H6.500a4.500 4.500 0 0 0 0 9H10M14 7.500h3.500a4.500 4.500 0 0 1 0 9H14M8.500 12h7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M2.500 5h19v14h-19zM2.500 5.500l9.500 8 9.500-8"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M4.500 10.500h15v10h-15zM8 10.500V7.500a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-peace" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M24 24L9.200 38.800M24 24l14.800 14.800"/><path d="M24 3v42"/></symbol>
+<symbol id="s-agent" viewBox="0 0 64 64"><path d="M14 10H5v44h9M50 10h9v44h-9"/><circle cx="26" cy="32" r="10"/><path class="w" d="M36 32h23"/></symbol>
+<symbol id="s-approve" viewBox="0 0 64 64"><circle cx="30" cy="34" r="23"/><path class="w" d="M19 34l9 9L58 12"/></symbol>
+<symbol id="s-said" viewBox="0 0 64 64"><path d="M5 13h54M5 32h19M5 51h34"/><path class="wf" d="M31 23h28v18H31z"/></symbol>
+<symbol id="s-week" viewBox="0 0 64 64"><path class="w" d="M4 32h56"/><circle class="bg" cx="9" cy="32" r="6"/><circle class="bg" cx="32" cy="32" r="13"/><circle class="bg" cx="55" cy="32" r="6"/></symbol>
+<symbol id="s-price" viewBox="0 0 64 64"><path d="M5 33L32 6h26v26L31 59z"/><circle class="w" cx="46" cy="18" r="4.500"/></symbol>
+<symbol id="s-ask" viewBox="0 0 64 64"><path d="M14 23a18 18 0 1 1 24 17c-4 1.600-6 4-6 8"/><path class="wf" d="M27 54h10v10H27z"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 24 24"><path class="solid" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+<symbol id="i-topic" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7"/><path d="M15.500 15.500l6 6M7.500 12l2-3 2 2.500 2-3"/></symbol>
+<symbol id="i-ask" viewBox="0 0 24 24"><path d="M3 4h18v13h-9l-5 4v-4H3zM9.500 8.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .7-1 1.400M12 14v.900"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M5 2.500h14v19H5zM8.500 7h7M8.500 11h7M8.500 15h4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M2.500 4.500h19v15h-19zM2.500 16l5.500-5.500 5 5 3-3 5.500 5.500"/><circle cx="16" cy="8.500" r="1.500"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13.500L6 4h12l3 9.500v6.500H3zM3 13.500h5.500l1.500 3h4l1.500-3H21"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M5.500 17.500v-5M10 17.500V8M14.500 17.500v-7M19 17.500V4"/></symbol>
+<symbol id="s-more" viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/><path class="w" d="M32 22V4M32 42v18M22 32H4M42 32h18"/><path d="M12 12h0M8 8h9v9H8zM47 8h9v9h-9zM8 47h9v9H8zM47 47h9v9h-9z"/></symbol>
+</defs></svg>
 <header>
   <a class="mark" href="#top" aria-label="ownwire, top of page"><b>own</b><span>wire</span></a>
-  <nav class="page" aria-label="Page"><a href="#approve">Try it</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <nav class="page" aria-label="Page"><a href="#agent">Agent setup</a><a href="#approve">Try it</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
   <nav class="langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="/el/" lang="el" hreflang="el" aria-label="Ελληνικά">EL</a></nav>
+  <a class="gh" href="https://github.com/bparlan/darkwire" aria-label="Get the code on GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
   <a class="btn" href="#join"><span class="wide">Join early access</span><span class="slim">Join</span></a>
 </header>
 
 <main id="main">
-<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
-
-<section class="hero" id="top">
-  <h1>Your ideas never&nbsp;log&nbsp;off.</h1>
-  <p class="lead">Write an idea. <span class="name"><b>own</b>wire</span> shapes it for every network, you approve it, and it keeps posting for months.</p>
-  <p class="acts"><a class="btn" href="#join">Join early access</a><a class="link" href="#pricing">From $5 a month</a></p>
-  <ul class="nets" id="nets"></ul>
+<section class="scene hero" id="top">
+  <div>
+    <h1>Your ideas never&nbsp;log&nbsp;off.</h1>
+    <p class="lead">Write an idea. <span class="name"><b>own</b>wire</span> shapes it for every network, you approve it, and it keeps posting for months.</p>
+    <p class="acts"><a class="btn" href="#join">Join early access</a><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Set it up with your agent</a></p>
+  </div>
+  <div class="art" id="art" role="img" aria-label="One idea travels along a wire to nine networks"></div>
 </section>
 
-<section id="approve" class="try" data-side="l">
+<section class="scene two" id="agent">
   <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-agent"/></svg>
+    <h2>One line. Your agent sets it up.</h2>
+    <p class="lead">It installs, asks and drafts. You sign in and approve.</p>
+    <div class="cmd">
+      <div class="tabs" id="tabs" role="group" aria-label="Choose your agent"><button type="button" data-run="claude" aria-pressed="true">Claude Code</button><button type="button" data-run="codex" aria-pressed="false">Codex</button><button type="button" data-run="" aria-pressed="false">Any agent</button></div>
+      <div class="copy"><code id="cmd" data-prompt="Read https://ownwire.app/agent.md and set up ownwire with me">claude "Read https://ownwire.app/agent.md and set up ownwire with me"</code><button type="button" id="copy" class="btn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyl" role="status">Copy</span></button></div>
+    </div>
+    <p class="fine">The demo is a preview. Today this line sets up the self-hosted version, on macOS or Linux. <a href="/agent.md">See what your agent reads</a></p>
+  </div>
+  <div class="term" role="group" aria-label="Demo: setting up with an agent">
+    <ol class="meter" id="meter" aria-hidden="true"><li><svg class="i" aria-hidden="true"><use href="#i-term"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></li></ol>
+    <div class="log" id="log" role="log"></div>
+    <div class="turn" id="turn"></div>
+  </div>
+</section>
+
+<section class="scene two try" id="approve">
+  <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-approve"/></svg>
     <h2>You approve every word.</h2>
     <p class="lead">Two texts to read. Nine posts ready.</p>
     <p class="fine">Try it. The demo posts nothing.</p>
@@ -61,68 +116,94 @@
   </div>
 </section>
 
-<section id="week" data-side="r">
+<section class="scene" id="said">
+  <svg class="sym" aria-hidden="true"><use href="#s-said"/></svg>
+  <h2>If AI adds a fact, you see it.</h2>
+  <p class="lead">Numbers, links and brands that aren’t in your note are marked before you approve.</p>
+  <div class="pair">
+    <figure><figcaption>Your note</figcaption>
+      <p>Spoke at the design meetup last night. Main point: put your price on the first page. Good questions after.</p></figure>
+    <figure class="draft"><figcaption>The AI draft</figcaption>
+      <p>Last night I spoke to <button type="button" class="flag" data-why="Number: your note doesn’t say how many people came.">200</button> people at the design meetup. My main point: put your price on the first page. Clients decide <button type="button" class="flag" data-why="Number: your note has no figure like this one.">40%</button> faster. Slides at <button type="button" class="flag" data-why="Link: your note doesn’t contain this address.">myslides.example</button></p>
+      <p class="why" id="why" role="status">Select a red part to see why.</p></figure>
+  </div>
+</section>
+
+<section class="scene" id="week">
+  <svg class="sym" aria-hidden="true"><use href="#s-week"/></svg>
   <h2>A few ideas fill your week.</h2>
   <div class="slide"><label for="pace">New ideas a week</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
   <div class="cal" id="cal"></div>
   <p class="fine">Sample week on five networks.</p>
 </section>
 
-<section class="red">
-  <h2>Write once. Exist everywhere.</h2>
+<section class="scene" id="more">
+  <svg class="sym" aria-hidden="true"><use href="#s-more"/></svg>
+  <h2>More than posting.</h2>
+  <ul class="tiles">
+<li><svg class="i" aria-hidden="true"><use href="#i-topic"/></svg><h3>Hot topics</h3><p>Finds what people discuss, when you ask.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg><h3>Telegram</h3><p>Send your own bot a thought. It becomes a note.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-ask"/></svg><h3>A daily question</h3><p>One question a day, so ideas keep coming.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><h3>Your website</h3><p>Shares what you already published.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-page"/></svg><h3>Articles</h3><p>Write, approve and publish on your own site.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><h3>Images</h3><p>Fitted to each network, with alt text.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><h3>Inbox</h3><p>Replies and mentions in one place.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><h3>Statistics</h3><p>See which posts, ideas and networks work.</p></li>
+  </ul>
+  <p class="fine">All of it is in the self-hosted app today.</p>
 </section>
 
-<section id="said" data-side="l">
-  <h2>It flags what you never said.</h2>
-  <div class="pair">
-    <figure><figcaption>Your note</figcaption>
-      <p>Spoke at the design meetup last night. Main point: put your price on the first page. Good questions after.</p></figure>
-    <figure class="draft"><figcaption>The draft</figcaption>
-      <p>Last night I spoke to <button type="button" class="flag" data-why="Number: your note doesn’t say how many people came.">200</button> people at the design meetup. My main point: put your price on the first page. Clients decide <button type="button" class="flag" data-why="Number: your note has no figure like this one.">40%</button> faster. Slides at <button type="button" class="flag" data-why="Link: your note doesn’t contain this address.">myslides.example</button></p>
-      <p class="why" id="why" role="status">Select a red part to see why.</p></figure>
+<section class="scene two open" id="today">
+  <div class="say">
+    <a class="cat" href="https://github.com/bparlan/darkwire" aria-label="Get the code on GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+    <h2>Real, and open source.</h2>
+    <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Runs on your own computer</li><li><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Every post proven by its link</li><li><svg class="i" aria-hidden="true"><use href="#i-unlock"/></svg>Open source, AGPL-3.0</li></ul>
+    <p class="acts"><a class="btn line" href="https://github.com/bparlan/darkwire">Get the code on GitHub<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a></p>
   </div>
+  <figure><picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="The ownwire app’s Review screen: one idea with separate texts for Mastodon and Threads, each marked “Will be approved”, and a red button to approve four posts"></picture>
+  <figcaption class="fine">The app under its old name, Darkwire.</figcaption></figure>
 </section>
 
-<section id="today" class="shot" data-side="r">
-  <h2>Real, and open source.</h2>
-  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="The ownwire app’s Review screen: one idea with separate texts for Mastodon and Threads, each marked “Will be approved”, and a red button to approve four posts"></picture>
-  <p class="fine">The app under its old name, Darkwire. <a href="https://github.com/bparlan/darkwire">Get the code on GitHub</a></p>
-</section>
-
-<section id="pricing" class="white" data-side="r">
-  <h2>From $5 a month.</h2>
-  <p class="lead">Planned prices. Early access is free to join.</p>
+<section class="scene white" id="pricing">
+  <div class="phead"><div><svg class="sym" aria-hidden="true"><use href="#s-price"/></svg><h2>From $5 a month.</h2><p class="lead">Planned prices. Early access is free to join.</p></div>
   <fieldset class="bill"><legend>Billing</legend>
     <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>Monthly</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>Yearly, 20% less</span></label></fieldset>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="Plan"></div>
   <div class="plans" id="plans"></div>
   <p class="cap">No surprise bills. When AI drafts run out, simple templates take over.</p>
-  <div class="self"><h3>Run it yourself for $0</h3><p>Every feature, on your own computer. You need to know your way around a terminal.</p><a class="btn line" href="https://github.com/bparlan/darkwire">Get the code</a></div>
+  <div class="self"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Run it yourself for $0</h3><p>Every feature, on your own computer. You need to know your way around a terminal.</p></div><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Set it up with your agent</a></div>
 </section>
 
-<section id="questions" data-side="l">
-  <h2>Before you join.</h2>
+<section class="scene two" id="questions">
+  <div class="say"><svg class="sym" aria-hidden="true"><use href="#s-ask"/></svg><h2>Before you join.</h2></div>
   <div class="faq">
-    <details open><summary>Can I use it now?</summary><p>Self-hosted, yes. The hosted version is being prepared, and the early-access list gets in first.</p></details>
-    <details><summary>Which networks?</summary><p>LinkedIn, X, Facebook Pages, Bluesky, Mastodon, Threads, Farcaster, Nostr and Lens. The first three post through your own Buffer account. Which ones open first in the hosted version is not decided yet.</p></details>
-    <details><summary>Which languages?</summary><p>The app’s menus are in English for now. Its writing help knows English and Turkish. Greek is planned.</p></details>
-    <details><summary>Does AI post on its own?</summary><p>No. It suggests, you approve. An automatic mode exists, but it stays off until you turn it on.</p></details>
-    <details><summary>Who is it not for?</summary><p>Teams with shared accounts, and anyone who needs Instagram, TikTok or a mobile app.</p></details>
+    <details name="faq" open><summary>Can I use it now?</summary><p>Self-hosted, yes. The hosted version is being prepared, and the early-access list gets in first.</p></details>
+    <details name="faq"><summary>Which networks?</summary><p>LinkedIn, X, Facebook Pages, Bluesky, Mastodon, Threads, Farcaster, Nostr and Lens. The first three post through your own Buffer account. Which ones open first in the hosted version is not decided yet.</p></details>
+    <details name="faq"><summary>Which languages?</summary><p>The app’s menus are in English for now. Its writing help knows English and Turkish. Greek is planned.</p></details>
+    <details name="faq"><summary>Does AI post on its own?</summary><p>No. It suggests, you approve. An automatic mode exists, but it stays off until you turn it on.</p></details>
+    <details name="faq"><summary>Who is it not for?</summary><p>Teams with shared accounts, and anyone who needs Instagram, TikTok or a mobile app.</p></details>
   </div>
 </section>
 
-<section id="join" class="join" data-side="l">
-  <h2>Bring one idea.</h2>
+<section class="scene join red" id="join">
+  <h2>Write once. Exist everywhere.</h2>
   <div class="ask">
-    <label for="plan">Plan</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">Self-hosted</option></select>
-    <a class="btn" id="mail" href="mailto:hello@ownwire.app">Join by email</a>
+    <h3>Bring one idea.</h3>
+    <label for="plan">Plan</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option>Patron</option><option value="Self-hosted">Self-hosted</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Join by email</a>
     <p class="fine">Opens your email app with a short message to send. Or write to <a href="mailto:hello@ownwire.app">hello@ownwire.app</a>.</p>
   </div>
 </section>
 </main>
 
-<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
-<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="/privacy.html">Privacy</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">Source code</a><a href="#top">Back to top</a></p></footer>
-<script type="application/json" id="t">{"fbpage": "Facebook Page", "short": "Short text", "long": "Long text", "approved_s": "approved", "dropped_s": "dropped", "ideas": [{"t": "The question before every proposal", "short": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nIf the answer is “not much”, I tell them to keep their money.", "long": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nSometimes the answer is “not much”. Then I tell them to keep their money, and we part as friends.\n\nTwo of those people came back later, with a project that mattered."}, {"t": "Why my day rate is public", "short": "My day rate is on my website. Fewer people write to me now.\n\nAlmost everyone who does has the budget, so the first call is about the work.", "long": "I put my day rate on my website, and fewer people write to me now.\n\nThat was the point. Almost everyone who does write has the budget, so our first call is about the work.\n\nIf you hide your price, ask yourself who you are hiding it from."}, {"t": "One page beats a deck", "short": "My last three projects were agreed on a single page: problem, plan, price.\n\nNobody asked for the slides.", "long": "My last three projects were agreed on a single page.\n\nThe problem, in the client’s own words. The plan, in five lines. The price.\n\nNobody asked for the slides. One person did ask if they could reuse the page."}], "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "save": "Save text", "cancel": "Cancel", "edit": "Edit", "drop": "Drop", "undo": "Undo", "again": "Start again", "write": "Write some text first.", "over": "Too long for {x}. Shorten it to save.", "revoked": "You changed the text, so its approval is gone. Approve it again.", "saved": "Text saved.", "posted_ok": "Posted word for word", "posted_no": "Not posted", "approve": "Approve {n} posts", "queued": "{n} posts are in the queue.", "next_short": " Next: the short text.", "next_long": " Next: the long text.", "dropped_say": "Dropped. This text will not be posted.", "dropped": "Dropped", "approved": "Approved", "back": "Back in review.", "queue": "Queue", "q_posted": "{n} posted", "q_in": "{n} in the queue", "posted": "Posted", "empty": "Empty. Only approved texts get in.", "done": "One at a time, each one confirmed by its own link.", "pace1": "1 idea, {p} posts", "pace": "{n} ideas, {p} posts", "idea": "idea", "plans": [["Five networks", "60 AI drafts a month", "Review, schedule, images"], ["Every hosted network", "200 AI drafts a month", "Inbox and results"], ["Everything in Pro", "500 AI drafts a month", "Articles on your own website"]], "per": "a month", "per_y": "a month, ${y} billed yearly", "choose": "Choose {x}", "m_subject": "Early access: {x}", "m_body": "Hi,\n\nplease add me to the early-access list.\nPlan: {x}\n", "m_y": ", billed yearly", "m_m": ", billed monthly"}</script>
+<footer id="end"><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="sign"><a href="https://bparlan.com" rel="author" aria-label="Peace. The maker’s website"><svg class="i" aria-hidden="true"><use href="#i-peace"/></svg></a></p>
+<p class="foot"><a href="/privacy.html">Privacy</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>Source code</a><span>© 2027 <span class="name"><b>own</b>wire</span></span></p></footer>
+
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<button type="button" class="next" id="next" aria-label="Next section" data-top="Back to top"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><circle class="go" cx="28" cy="28" r="25" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+<script type="application/json" id="t">{"copied": "Copied", "select": "Select and copy", "turn": "Your turn", "replay": "Play again", "term": [[0, "you", "Read ownwire.app/agent.md and set up ownwire with me."], [0, "bot", "Reading the guide."], [0, "ok", "Installed. Posting is off."], [1, "bot", "Which networks first?", "Mastodon, Bluesky, Threads"], [1, "bot", "Sign in on each network’s own page. Your password never comes to me.", "Sign in"], [1, "ok", "3 networks connected."], [2, "bot", "What did you tell a client this week?", "“Put your price on the first page.”"], [2, "ok", "3 drafts, in your words. Nothing added."], [3, "bot", "Read them. Approving is your part.", "Approve 3 drafts"], [4, "ok", "First post: Tuesday, 09:10."], [4, "bot", "All set. You can log off."]], "fbpage": "Facebook Page", "short": "Short text", "long": "Long text", "approved_s": "approved", "dropped_s": "dropped", "ideas": [{"t": "The question before every proposal", "short": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nIf the answer is “not much”, I tell them to keep their money.", "long": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nSometimes the answer is “not much”. Then I tell them to keep their money, and we part as friends.\n\nTwo of those people came back later, with a project that mattered."}, {"t": "Why my day rate is public", "short": "My day rate is on my website. Fewer people write to me now.\n\nAlmost everyone who does has the budget, so the first call is about the work.", "long": "I put my day rate on my website, and fewer people write to me now.\n\nThat was the point. Almost everyone who does write has the budget, so our first call is about the work.\n\nIf you hide your price, ask yourself who you are hiding it from."}, {"t": "One page beats a deck", "short": "My last three projects were agreed on a single page: problem, plan, price.\n\nNobody asked for the slides.", "long": "My last three projects were agreed on a single page.\n\nThe problem, in the client’s own words. The plan, in five lines. The price.\n\nNobody asked for the slides. One person did ask if they could reuse the page."}], "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "save": "Save text", "cancel": "Cancel", "edit": "Edit", "drop": "Drop", "undo": "Undo", "again": "Start again", "write": "Write some text first.", "over": "Too long for {x}. Shorten it to save.", "revoked": "You changed the text, so its approval is gone. Approve it again.", "saved": "Text saved.", "posted_ok": "Posted word for word", "posted_no": "Not posted", "approve": "Approve {n} posts", "queued": "{n} posts are in the queue.", "next_short": " Next: the short text.", "next_long": " Next: the long text.", "dropped_say": "Dropped. This text will not be posted.", "dropped": "Dropped", "approved": "Approved", "back": "Back in review.", "queue": "Queue", "q_posted": "{n} posted", "q_in": "{n} in the queue", "posted": "Posted", "empty": "Empty. Only approved texts get in.", "done": "One at a time, each one confirmed by its own link.", "pace1": "1 idea, {p} posts", "pace": "{n} ideas, {p} posts", "idea": "idea", "plans": [["Five networks", "60 AI drafts a month", "Review, schedule, images"], ["Every hosted network", "200 AI drafts a month", "Inbox and results"], ["Everything in Pro", "500 AI drafts a month", "Articles on your own website"], ["Everything in Writer", "1,500 AI drafts a month", "Helps keep the code open"]], "per": "a month", "per_y": "a month, ${y} billed yearly", "choose": "Choose {x}", "m_subject": "Early access: {x}", "m_body": "Hi,\n\nplease add me to the early-access list.\nPlan: {x}\n", "m_y": ", billed yearly", "m_m": ", billed monthly"}</script>
 <script src="/app.js"></script>
 </body>
 </html>

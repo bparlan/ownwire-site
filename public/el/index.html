@@ -25,29 +25,84 @@
 <meta property="og:image:alt" content="ownwire. Οι ιδέες σου, πάντα online.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="text/markdown" href="/agent.md" title="Setup guide for AI agents">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<svg class="sprite" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="M2.5 4.5h19v15h-19zM6 9l3.500 3L6 15M12 15.500h5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.500" cy="12" r="4.500"/><path d="M12 12h9.500v4M17.500 12v3"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4.500 3.500h15v11l-6 6h-9zM19.500 14.500h-6v6M8 8h8M8 11.500h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20.500 6.500"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l4 2.500"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15.500M5.500 13l6.500 6.500 6.500-6.500"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15.500M13 5.500l6.500 6.500-6.500 6.500"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500v10.500h12V9.500M10 20v-5.500h4V20"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><path d="M4.500 10.500h15v10h-15zM8 10.500V7a4 4 0 0 1 7.800-1.200M12 14v3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 7.500H6.500a4.500 4.500 0 0 0 0 9H10M14 7.500h3.500a4.500 4.500 0 0 1 0 9H14M8.500 12h7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M2.500 5h19v14h-19zM2.500 5.500l9.500 8 9.500-8"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M4.500 10.500h15v10h-15zM8 10.500V7.500a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-peace" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M24 24L9.200 38.800M24 24l14.800 14.800"/><path d="M24 3v42"/></symbol>
+<symbol id="s-agent" viewBox="0 0 64 64"><path d="M14 10H5v44h9M50 10h9v44h-9"/><circle cx="26" cy="32" r="10"/><path class="w" d="M36 32h23"/></symbol>
+<symbol id="s-approve" viewBox="0 0 64 64"><circle cx="30" cy="34" r="23"/><path class="w" d="M19 34l9 9L58 12"/></symbol>
+<symbol id="s-said" viewBox="0 0 64 64"><path d="M5 13h54M5 32h19M5 51h34"/><path class="wf" d="M31 23h28v18H31z"/></symbol>
+<symbol id="s-week" viewBox="0 0 64 64"><path class="w" d="M4 32h56"/><circle class="bg" cx="9" cy="32" r="6"/><circle class="bg" cx="32" cy="32" r="13"/><circle class="bg" cx="55" cy="32" r="6"/></symbol>
+<symbol id="s-price" viewBox="0 0 64 64"><path d="M5 33L32 6h26v26L31 59z"/><circle class="w" cx="46" cy="18" r="4.500"/></symbol>
+<symbol id="s-ask" viewBox="0 0 64 64"><path d="M14 23a18 18 0 1 1 24 17c-4 1.600-6 4-6 8"/><path class="wf" d="M27 54h10v10H27z"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 24 24"><path class="solid" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+<symbol id="i-topic" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7"/><path d="M15.500 15.500l6 6M7.500 12l2-3 2 2.500 2-3"/></symbol>
+<symbol id="i-ask" viewBox="0 0 24 24"><path d="M3 4h18v13h-9l-5 4v-4H3zM9.500 8.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .7-1 1.400M12 14v.900"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></symbol>
+<symbol id="i-page" viewBox="0 0 24 24"><path d="M5 2.500h14v19H5zM8.500 7h7M8.500 11h7M8.500 15h4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M2.500 4.500h19v15h-19zM2.500 16l5.500-5.500 5 5 3-3 5.500 5.500"/><circle cx="16" cy="8.500" r="1.500"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13.500L6 4h12l3 9.500v6.500H3zM3 13.500h5.500l1.500 3h4l1.500-3H21"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M5.500 17.500v-5M10 17.500V8M14.500 17.500v-7M19 17.500V4"/></symbol>
+<symbol id="s-more" viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/><path class="w" d="M32 22V4M32 42v18M22 32H4M42 32h18"/><path d="M12 12h0M8 8h9v9H8zM47 8h9v9h-9zM8 47h9v9H8zM47 47h9v9h-9z"/></symbol>
+</defs></svg>
 <header>
   <a class="mark" href="#top" aria-label="ownwire, αρχή της σελίδας"><b>own</b><span>wire</span></a>
-  <nav class="page" aria-label="Σελίδα"><a href="#approve">Δοκίμασε</a><a href="#pricing">Τιμές</a><a href="#questions">Ερωτήσεις</a></nav>
+  <nav class="page" aria-label="Σελίδα"><a href="#agent">Με agent</a><a href="#approve">Δοκίμασε</a><a href="#pricing">Τιμές</a><a href="#questions">Ερωτήσεις</a></nav>
   <nav class="langs" aria-label="Γλώσσα"><a href="/" lang="en" hreflang="en" aria-label="English">EN</a><a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a href="/el/" lang="el" hreflang="el" aria-label="Ελληνικά" aria-current="page">EL</a></nav>
+  <a class="gh" href="https://github.com/bparlan/darkwire" aria-label="Ο κώδικας στο GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
   <a class="btn" href="#join"><span class="wide">Μπες από τους πρώτους</span><span class="slim">Μπες</span></a>
 </header>
 
 <main id="main">
-<svg id="wire" aria-hidden="true"><path class="dim"/><path class="lit"/><g></g></svg>
-
-<section class="hero" id="top">
-  <h1>Οι ιδέες σου, πάντα&nbsp;online.</h1>
-  <p class="lead">Γράψε μια ιδέα. Το <span class="name"><b>own</b>wire</span> την προσαρμόζει σε κάθε δίκτυο, εσύ την εγκρίνεις, και συνεχίζει να δημοσιεύεται για μήνες.</p>
-  <p class="acts"><a class="btn" href="#join">Μπες από τους πρώτους</a><a class="link" href="#pricing">Από $5 τον μήνα</a></p>
-  <ul class="nets" id="nets"></ul>
+<section class="scene hero" id="top">
+  <div>
+    <h1>Οι ιδέες σου, πάντα&nbsp;online.</h1>
+    <p class="lead">Γράψε μια ιδέα. Το <span class="name"><b>own</b>wire</span> την προσαρμόζει σε κάθε δίκτυο, εσύ την εγκρίνεις, και συνεχίζει να δημοσιεύεται για μήνες.</p>
+    <p class="acts"><a class="btn" href="#join">Μπες από τους πρώτους</a><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Στήσε το με τον agent σου</a></p>
+  </div>
+  <div class="art" id="art" role="img" aria-label="Μια ιδέα ταξιδεύει σε ένα καλώδιο προς εννέα δίκτυα"></div>
 </section>
 
-<section id="approve" class="try" data-side="l">
+<section class="scene two" id="agent">
   <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-agent"/></svg>
+    <h2>Μία γραμμή. Το στήνει ο agent σου.</h2>
+    <p class="lead">Εκείνος εγκαθιστά, ρωτά και γράφει προσχέδια. Εσύ συνδέεσαι και εγκρίνεις.</p>
+    <div class="cmd">
+      <div class="tabs" id="tabs" role="group" aria-label="Διάλεξε τον agent σου"><button type="button" data-run="claude" aria-pressed="true">Claude Code</button><button type="button" data-run="codex" aria-pressed="false">Codex</button><button type="button" data-run="" aria-pressed="false">Άλλος agent</button></div>
+      <div class="copy"><code id="cmd" data-prompt="Read https://ownwire.app/agent.md and set up ownwire with me, in Greek">claude "Read https://ownwire.app/agent.md and set up ownwire with me, in Greek"</code><button type="button" id="copy" class="btn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyl" role="status">Αντιγραφή</span></button></div>
+    </div>
+    <p class="fine">Το demo είναι προεπισκόπηση. Σήμερα το στήνει στον δικό σου υπολογιστή, σε macOS ή Linux. <a href="/agent.md">Δες τι διαβάζει ο agent σου</a></p>
+  </div>
+  <div class="term" role="group" aria-label="Demo: εγκατάσταση με agent">
+    <ol class="meter" id="meter" aria-hidden="true"><li><svg class="i" aria-hidden="true"><use href="#i-term"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-note"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></li></ol>
+    <div class="log" id="log" role="log"></div>
+    <div class="turn" id="turn"></div>
+  </div>
+</section>
+
+<section class="scene two try" id="approve">
+  <div class="say">
+    <svg class="sym" aria-hidden="true"><use href="#s-approve"/></svg>
     <h2>Εγκρίνεις κάθε λέξη.</h2>
     <p class="lead">Δύο κείμενα να διαβάσεις. Εννέα αναρτήσεις έτοιμες.</p>
     <p class="fine">Δοκίμασέ το. Το demo δεν δημοσιεύει τίποτα.</p>
@@ -61,68 +116,94 @@
   </div>
 </section>
 
-<section id="week" data-side="r">
+<section class="scene" id="said">
+  <svg class="sym" aria-hidden="true"><use href="#s-said"/></svg>
+  <h2>Αν η AI προσθέσει κάτι, το βλέπεις.</h2>
+  <p class="lead">Αριθμοί, σύνδεσμοι και μάρκες που δεν είναι στη σημείωσή σου σημειώνονται πριν εγκρίνεις.</p>
+  <div class="pair">
+    <figure><figcaption>Η σημείωσή σου</figcaption>
+      <p>Μίλησα χθες βράδυ στη συνάντηση για το design. Βασικό μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Καλές ερωτήσεις μετά.</p></figure>
+    <figure class="draft"><figcaption>Το προσχέδιο της AI</figcaption>
+      <p>Χθες βράδυ μίλησα σε <button type="button" class="flag" data-why="Αριθμός: η σημείωσή σου δεν λέει πόσα άτομα ήρθαν.">200</button> άτομα στη συνάντηση για το design. Το βασικό μου μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Οι πελάτες αποφασίζουν <button type="button" class="flag" data-why="Αριθμός: δεν υπάρχει τέτοιο ποσοστό στη σημείωσή σου.">40%</button> πιο γρήγορα. Οι διαφάνειες: <button type="button" class="flag" data-why="Σύνδεσμος: αυτή η διεύθυνση δεν υπάρχει στη σημείωσή σου.">myslides.example</button></p>
+      <p class="why" id="why" role="status">Πάτησε ένα κόκκινο σημείο για να δεις γιατί.</p></figure>
+  </div>
+</section>
+
+<section class="scene" id="week">
+  <svg class="sym" aria-hidden="true"><use href="#s-week"/></svg>
   <h2>Λίγες ιδέες γεμίζουν την εβδομάδα σου.</h2>
   <div class="slide"><label for="pace">Νέες ιδέες την εβδομάδα</label><input type="range" id="pace" min="1" max="6" value="3"><output id="paceout" for="pace"></output></div>
   <div class="cal" id="cal"></div>
   <p class="fine">Ενδεικτική εβδομάδα σε πέντε δίκτυα.</p>
 </section>
 
-<section class="red">
-  <h2>Γράψε μία φορά. Να είσαι παντού.</h2>
+<section class="scene" id="more">
+  <svg class="sym" aria-hidden="true"><use href="#s-more"/></svg>
+  <h2>Όχι μόνο αναρτήσεις.</h2>
+  <ul class="tiles">
+<li><svg class="i" aria-hidden="true"><use href="#i-topic"/></svg><h3>Επίκαιρα θέματα</h3><p>Βρίσκει τι συζητιέται, όταν το ζητήσεις.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg><h3>Telegram</h3><p>Στείλε μια σκέψη στο bot σου. Γίνεται σημείωση.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-ask"/></svg><h3>Ερώτηση της ημέρας</h3><p>Μία τη μέρα, για να έρχονται ιδέες.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><h3>Το site σου</h3><p>Μοιράζεται όσα έχεις ήδη δημοσιεύσει.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-page"/></svg><h3>Άρθρα</h3><p>Γράψε, έγκρινε, δημοσίευσε στο site σου.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><h3>Εικόνες</h3><p>Στα μέτρα κάθε δικτύου, με alt text.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><h3>Εισερχόμενα</h3><p>Απαντήσεις και αναφορές σε ένα μέρος.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><h3>Στατιστικά</h3><p>Δες ποιες αναρτήσεις και ιδέες αποδίδουν.</p></li>
+  </ul>
+  <p class="fine">Όλα υπάρχουν σήμερα στην έκδοση για τον υπολογιστή σου.</p>
 </section>
 
-<section id="said" data-side="l">
-  <h2>Σημειώνει ό,τι δεν είπες ποτέ.</h2>
-  <div class="pair">
-    <figure><figcaption>Η σημείωσή σου</figcaption>
-      <p>Μίλησα χθες βράδυ στη συνάντηση για το design. Βασικό μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Καλές ερωτήσεις μετά.</p></figure>
-    <figure class="draft"><figcaption>Το προσχέδιο</figcaption>
-      <p>Χθες βράδυ μίλησα σε <button type="button" class="flag" data-why="Αριθμός: η σημείωσή σου δεν λέει πόσα άτομα ήρθαν.">200</button> άτομα στη συνάντηση για το design. Το βασικό μου μήνυμα: βάλε την τιμή σου στην πρώτη σελίδα. Οι πελάτες αποφασίζουν <button type="button" class="flag" data-why="Αριθμός: δεν υπάρχει τέτοιο ποσοστό στη σημείωσή σου.">40%</button> πιο γρήγορα. Οι διαφάνειες: <button type="button" class="flag" data-why="Σύνδεσμος: αυτή η διεύθυνση δεν υπάρχει στη σημείωσή σου.">myslides.example</button></p>
-      <p class="why" id="why" role="status">Πάτησε ένα κόκκινο σημείο για να δεις γιατί.</p></figure>
+<section class="scene two open" id="today">
+  <div class="say">
+    <a class="cat" href="https://github.com/bparlan/darkwire" aria-label="Ο κώδικας στο GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+    <h2>Αληθινό, και ανοιχτού κώδικα.</h2>
+    <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Τρέχει στον δικό σου υπολογιστή</li><li><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Κάθε ανάρτηση αποδεικνύεται με τον σύνδεσμό της</li><li><svg class="i" aria-hidden="true"><use href="#i-unlock"/></svg>Ανοιχτός κώδικας, AGPL-3.0</li></ul>
+    <p class="acts"><a class="btn line" href="https://github.com/bparlan/darkwire">Ο κώδικας στο GitHub<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a></p>
   </div>
+  <figure><picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="Η οθόνη ελέγχου της εφαρμογής ownwire, στα αγγλικά: μια ιδέα με ξεχωριστά κείμενα για το Mastodon και το Threads, και ένα κόκκινο κουμπί που εγκρίνει τέσσερις αναρτήσεις"></picture>
+  <figcaption class="fine">Η εφαρμογή με το παλιό της όνομα, Darkwire.</figcaption></figure>
 </section>
 
-<section id="today" class="shot" data-side="r">
-  <h2>Αληθινό, και ανοιχτού κώδικα.</h2>
-  <picture><source media="(max-width:640px)" srcset="/review-phone.jpg" width="1000" height="452"><img src="/review.jpg" width="2040" height="1290" loading="lazy" alt="Η οθόνη ελέγχου της εφαρμογής ownwire, στα αγγλικά: μια ιδέα με ξεχωριστά κείμενα για το Mastodon και το Threads, και ένα κόκκινο κουμπί που εγκρίνει τέσσερις αναρτήσεις"></picture>
-  <p class="fine">Η εφαρμογή με το παλιό της όνομα, Darkwire. <a href="https://github.com/bparlan/darkwire">Ο κώδικας στο GitHub</a></p>
-</section>
-
-<section id="pricing" class="white" data-side="r">
-  <h2>Από $5 τον μήνα.</h2>
-  <p class="lead">Αυτές είναι οι τιμές που σχεδιάζουμε. Η εγγραφή στη λίστα είναι δωρεάν.</p>
+<section class="scene white" id="pricing">
+  <div class="phead"><div><svg class="sym" aria-hidden="true"><use href="#s-price"/></svg><h2>Από $5 τον μήνα.</h2><p class="lead">Αυτές είναι οι τιμές που σχεδιάζουμε. Η εγγραφή στη λίστα είναι δωρεάν.</p></div>
   <fieldset class="bill"><legend>Χρέωση</legend>
     <label><input type="radio" name="bill" id="bill-m" value="m" checked><span>Μηνιαία</span></label><label><input type="radio" name="bill" id="bill-y" value="y"><span>Ετήσια, 20% λιγότερο</span></label></fieldset>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="Πρόγραμμα"></div>
   <div class="plans" id="plans"></div>
   <p class="cap">Χωρίς εκπλήξεις στον λογαριασμό. Όταν τελειώσουν τα προσχέδια AI, αναλαμβάνουν απλά πρότυπα.</p>
-  <div class="self"><h3>Τρέξ’ το μόνος σου με $0</h3><p>Όλες οι λειτουργίες, στον δικό σου υπολογιστή. Χρειάζεται να ξέρεις από τερματικό.</p><a class="btn line" href="https://github.com/bparlan/darkwire">Πάρε τον κώδικα</a></div>
+  <div class="self"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><div><h3>Τρέξ’ το μόνος σου με $0</h3><p>Όλες οι λειτουργίες, στον δικό σου υπολογιστή. Χρειάζεται να ξέρεις από τερματικό.</p></div><a class="btn line" href="#agent"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Στήσε το με τον agent σου</a></div>
 </section>
 
-<section id="questions" data-side="l">
-  <h2>Πριν μπεις.</h2>
+<section class="scene two" id="questions">
+  <div class="say"><svg class="sym" aria-hidden="true"><use href="#s-ask"/></svg><h2>Πριν μπεις.</h2></div>
   <div class="faq">
-    <details open><summary>Μπορώ να το χρησιμοποιήσω τώρα;</summary><p>Στον δικό σου υπολογιστή, ναι. Η έκδοση που θα φιλοξενούμε εμείς ετοιμάζεται, και πρώτοι θα μπουν όσοι είναι στη λίστα.</p></details>
-    <details><summary>Ποια δίκτυα;</summary><p>LinkedIn, X, σελίδες Facebook, Bluesky, Mastodon, Threads, Farcaster, Nostr και Lens. Στα τρία πρώτα η δημοσίευση γίνεται μέσω του δικού σου λογαριασμού Buffer. Δεν έχει αποφασιστεί ακόμα ποια θα ανοίξουν πρώτα στην έκδοση που θα φιλοξενούμε.</p></details>
-    <details><summary>Ποιες γλώσσες;</summary><p>Τα μενού της εφαρμογής είναι προς το παρόν στα αγγλικά. Η βοήθεια στο γράψιμο ξέρει αγγλικά και τουρκικά. Τα ελληνικά είναι στα σχέδιά μας.</p></details>
-    <details><summary>Δημοσιεύει μόνη της η AI;</summary><p>Όχι. Προτείνει, και εσύ εγκρίνεις. Υπάρχει αυτόματη λειτουργία, αλλά μένει κλειστή μέχρι να την ανοίξεις εσύ.</p></details>
-    <details><summary>Για ποιους δεν είναι;</summary><p>Για ομάδες με κοινούς λογαριασμούς, και για όποιον χρειάζεται Instagram, TikTok ή εφαρμογή για κινητό.</p></details>
+    <details name="faq" open><summary>Μπορώ να το χρησιμοποιήσω τώρα;</summary><p>Στον δικό σου υπολογιστή, ναι. Η έκδοση που θα φιλοξενούμε εμείς ετοιμάζεται, και πρώτοι θα μπουν όσοι είναι στη λίστα.</p></details>
+    <details name="faq"><summary>Ποια δίκτυα;</summary><p>LinkedIn, X, σελίδες Facebook, Bluesky, Mastodon, Threads, Farcaster, Nostr και Lens. Στα τρία πρώτα η δημοσίευση γίνεται μέσω του δικού σου λογαριασμού Buffer. Δεν έχει αποφασιστεί ακόμα ποια θα ανοίξουν πρώτα στην έκδοση που θα φιλοξενούμε.</p></details>
+    <details name="faq"><summary>Ποιες γλώσσες;</summary><p>Τα μενού της εφαρμογής είναι προς το παρόν στα αγγλικά. Η βοήθεια στο γράψιμο ξέρει αγγλικά και τουρκικά. Τα ελληνικά είναι στα σχέδιά μας.</p></details>
+    <details name="faq"><summary>Δημοσιεύει μόνη της η AI;</summary><p>Όχι. Προτείνει, και εσύ εγκρίνεις. Υπάρχει αυτόματη λειτουργία, αλλά μένει κλειστή μέχρι να την ανοίξεις εσύ.</p></details>
+    <details name="faq"><summary>Για ποιους δεν είναι;</summary><p>Για ομάδες με κοινούς λογαριασμούς, και για όποιον χρειάζεται Instagram, TikTok ή εφαρμογή για κινητό.</p></details>
   </div>
 </section>
 
-<section id="join" class="join" data-side="l">
-  <h2>Φέρε μια ιδέα.</h2>
+<section class="scene join red" id="join">
+  <h2>Γράψε μία φορά. Να είσαι παντού.</h2>
   <div class="ask">
-    <label for="plan">Πρόγραμμα</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option value="Self-hosted">Στον υπολογιστή μου</option></select>
-    <a class="btn" id="mail" href="mailto:hello@ownwire.app">Γράψου με email</a>
+    <h3>Φέρε μια ιδέα.</h3>
+    <label for="plan">Πρόγραμμα</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option>Patron</option><option value="Self-hosted">Στον υπολογιστή μου</option></select>
+    <a class="btn" id="mail" href="mailto:hello@ownwire.app"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Γράψου με email</a>
     <p class="fine">Ανοίγει το email σου με ένα σύντομο έτοιμο μήνυμα. Ή γράψε μας στο <a href="mailto:hello@ownwire.app">hello@ownwire.app</a>.</p>
   </div>
 </section>
 </main>
 
-<footer><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
-<p class="foot"><span>© 2026 <span class="name"><b>own</b>wire</span></span><a href="/el/privacy.html">Απόρρητο</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire">Πηγαίος κώδικας</a><a href="#top">Πάνω</a></p></footer>
-<script type="application/json" id="t">{"fbpage": "Σελίδα Facebook", "short": "Σύντομο", "long": "Μεγάλο", "approved_s": "εγκρίθηκε", "dropped_s": "απορρίφθηκε", "ideas": [{"t": "Η ερώτηση πριν από κάθε προσφορά", "short": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΑν η απάντηση είναι «τίποτα σπουδαίο», τους λέω να κρατήσουν τα λεφτά τους.", "long": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΜερικές φορές η απάντηση είναι «τίποτα σπουδαίο». Τότε τους λέω να κρατήσουν τα λεφτά τους και χωρίζουμε φιλικά.\n\nΔύο από αυτούς γύρισαν αργότερα, με ένα έργο που είχε σημασία."}, {"t": "Γιατί η τιμή μου είναι δημόσια", "short": "Η ημερήσια τιμή μου είναι στο site μου. Τώρα μου γράφουν λιγότεροι.\n\nΣχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.", "long": "Έβαλα την ημερήσια τιμή μου στο site μου, και τώρα μου γράφουν λιγότεροι.\n\nΑυτός ήταν ο σκοπός. Σχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.\n\nΑν κρύβεις την τιμή σου, αναρωτήσου από ποιον την κρύβεις."}, {"t": "Μία σελίδα αντί για διαφάνειες", "short": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα: πρόβλημα, σχέδιο, τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες.", "long": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα.\n\nΤο πρόβλημα, με τα λόγια του πελάτη. Το σχέδιο, σε πέντε γραμμές. Η τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες. Κάποιος ρώτησε μόνο αν μπορεί να χρησιμοποιήσει κι αυτός τη σελίδα."}], "days": ["Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ", "Κυρ"], "save": "Αποθήκευση", "cancel": "Άκυρο", "edit": "Αλλαγή", "drop": "Απόρριψη", "undo": "Αναίρεση", "again": "Από την αρχή", "write": "Γράψε πρώτα κάτι.", "over": "Πολύ μεγάλο για: {x}. Μίκρυνέ το για να αποθηκευτεί.", "revoked": "Άλλαξες το κείμενο, οπότε η έγκριση δεν ισχύει πια. Έγκρινέ το ξανά.", "saved": "Το κείμενο αποθηκεύτηκε.", "posted_ok": "Δημοσιεύτηκε λέξη προς λέξη", "posted_no": "Δεν δημοσιεύτηκε", "approve": "Έγκρινε {n} αναρτήσεις", "queued": "{n} αναρτήσεις μπήκαν στη σειρά.", "next_short": " Επόμενο: το σύντομο κείμενο.", "next_long": " Επόμενο: το μεγάλο κείμενο.", "dropped_say": "Απορρίφθηκε. Αυτό το κείμενο δεν θα δημοσιευτεί.", "dropped": "Απορρίφθηκε", "approved": "Εγκρίθηκε", "back": "Ξανά για έλεγχο.", "queue": "Σειρά", "q_posted": "Δημοσιεύτηκαν {n}", "q_in": "{n} στη σειρά", "posted": "Έγινε", "empty": "Άδεια. Μπαίνουν μόνο εγκεκριμένα κείμενα.", "done": "Μία μία, και η καθεμία επιβεβαιώνεται από τον δικό της σύνδεσμο.", "pace1": "1 ιδέα, {p} αναρτήσεις", "pace": "{n} ιδέες, {p} αναρτήσεις", "idea": "ιδέα", "plans": [["Πέντε δίκτυα", "60 προσχέδια AI τον μήνα", "Έλεγχος, πρόγραμμα, εικόνες"], ["Όλα τα δίκτυα που φιλοξενούμε", "200 προσχέδια AI τον μήνα", "Εισερχόμενα και αποτελέσματα"], ["Όλα όσα έχει το Pro", "500 προσχέδια AI τον μήνα", "Άρθρα στο δικό σου site"]], "per": "τον μήνα", "per_y": "τον μήνα, ${y} τον χρόνο", "choose": "Διάλεξε {x}", "m_subject": "Πρώιμη πρόσβαση: {x}", "m_body": "Γεια,\n\nβάλτε με στη λίστα για πρώιμη πρόσβαση.\nΠρόγραμμα: {x}\n", "m_y": ", ετήσια χρέωση", "m_m": ", μηνιαία χρέωση"}</script>
+<footer id="end"><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
+<p class="sign"><a href="https://bparlan.com" rel="author" aria-label="Ειρήνη. Ο ιστότοπος του δημιουργού"><svg class="i" aria-hidden="true"><use href="#i-peace"/></svg></a></p>
+<p class="foot"><a href="/el/privacy.html">Απόρρητο</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>Πηγαίος κώδικας</a><span>© 2027 <span class="name"><b>own</b>wire</span></span></p></footer>
+
+<nav class="rail" id="rail" aria-label="Ενότητες"></nav>
+<button type="button" class="next" id="next" aria-label="Επόμενη ενότητα" data-top="Πάνω"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><circle class="go" cx="28" cy="28" r="25" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+<script type="application/json" id="t">{"copied": "Έγινε", "select": "Επίλεξε το", "turn": "Σειρά σου", "replay": "Ξανά", "term": [[0, "you", "Διάβασε το ownwire.app/agent.md και στήσε το ownwire μαζί μου."], [0, "bot", "Διαβάζω τον οδηγό."], [0, "ok", "Εγκαταστάθηκε. Η δημοσίευση είναι κλειστή."], [1, "bot", "Ποια δίκτυα πρώτα;", "Mastodon, Bluesky, Threads"], [1, "bot", "Συνδέσου στη σελίδα κάθε δικτύου. Ο κωδικός σου δεν φτάνει ποτέ σε μένα.", "Σύνδεση"], [1, "ok", "Συνδέθηκαν 3 δίκτυα."], [2, "bot", "Τι είπες σε έναν πελάτη αυτή την εβδομάδα;", "«Βάλε την τιμή σου στην πρώτη σελίδα.»"], [2, "ok", "3 προσχέδια, με τα λόγια σου. Τίποτα παραπάνω."], [3, "bot", "Διάβασέ τα. Η έγκριση είναι δική σου δουλειά.", "Έγκρινε 3 προσχέδια"], [4, "ok", "Πρώτη ανάρτηση: Τρίτη, 09:10."], [4, "bot", "Όλα έτοιμα. Μπορείς να αποσυνδεθείς."]], "fbpage": "Σελίδα Facebook", "short": "Σύντομο", "long": "Μεγάλο", "approved_s": "εγκρίθηκε", "dropped_s": "απορρίφθηκε", "ideas": [{"t": "Η ερώτηση πριν από κάθε προσφορά", "short": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΑν η απάντηση είναι «τίποτα σπουδαίο», τους λέω να κρατήσουν τα λεφτά τους.", "long": "Πριν γράψω μια προσφορά, κάνω μία ερώτηση: τι θα γίνει αν δεν κάνεις τίποτα;\n\nΜερικές φορές η απάντηση είναι «τίποτα σπουδαίο». Τότε τους λέω να κρατήσουν τα λεφτά τους και χωρίζουμε φιλικά.\n\nΔύο από αυτούς γύρισαν αργότερα, με ένα έργο που είχε σημασία."}, {"t": "Γιατί η τιμή μου είναι δημόσια", "short": "Η ημερήσια τιμή μου είναι στο site μου. Τώρα μου γράφουν λιγότεροι.\n\nΣχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.", "long": "Έβαλα την ημερήσια τιμή μου στο site μου, και τώρα μου γράφουν λιγότεροι.\n\nΑυτός ήταν ο σκοπός. Σχεδόν όλοι όσοι γράφουν έχουν τον προϋπολογισμό, οπότε στην πρώτη κλήση μιλάμε για τη δουλειά.\n\nΑν κρύβεις την τιμή σου, αναρωτήσου από ποιον την κρύβεις."}, {"t": "Μία σελίδα αντί για διαφάνειες", "short": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα: πρόβλημα, σχέδιο, τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες.", "long": "Τα τρία τελευταία μου έργα συμφωνήθηκαν σε μία μόνο σελίδα.\n\nΤο πρόβλημα, με τα λόγια του πελάτη. Το σχέδιο, σε πέντε γραμμές. Η τιμή.\n\nΚανείς δεν ζήτησε διαφάνειες. Κάποιος ρώτησε μόνο αν μπορεί να χρησιμοποιήσει κι αυτός τη σελίδα."}], "days": ["Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ", "Κυρ"], "save": "Αποθήκευση", "cancel": "Άκυρο", "edit": "Αλλαγή", "drop": "Απόρριψη", "undo": "Αναίρεση", "again": "Από την αρχή", "write": "Γράψε πρώτα κάτι.", "over": "Πολύ μεγάλο για: {x}. Μίκρυνέ το για να αποθηκευτεί.", "revoked": "Άλλαξες το κείμενο, οπότε η έγκριση δεν ισχύει πια. Έγκρινέ το ξανά.", "saved": "Το κείμενο αποθηκεύτηκε.", "posted_ok": "Δημοσιεύτηκε λέξη προς λέξη", "posted_no": "Δεν δημοσιεύτηκε", "approve": "Έγκρινε {n} αναρτήσεις", "queued": "{n} αναρτήσεις μπήκαν στη σειρά.", "next_short": " Επόμενο: το σύντομο κείμενο.", "next_long": " Επόμενο: το μεγάλο κείμενο.", "dropped_say": "Απορρίφθηκε. Αυτό το κείμενο δεν θα δημοσιευτεί.", "dropped": "Απορρίφθηκε", "approved": "Εγκρίθηκε", "back": "Ξανά για έλεγχο.", "queue": "Σειρά", "q_posted": "Δημοσιεύτηκαν {n}", "q_in": "{n} στη σειρά", "posted": "Έγινε", "empty": "Άδεια. Μπαίνουν μόνο εγκεκριμένα κείμενα.", "done": "Μία μία, και η καθεμία επιβεβαιώνεται από τον δικό της σύνδεσμο.", "pace1": "1 ιδέα, {p} αναρτήσεις", "pace": "{n} ιδέες, {p} αναρτήσεις", "idea": "ιδέα", "plans": [["Πέντε δίκτυα", "60 προσχέδια AI τον μήνα", "Έλεγχος, πρόγραμμα, εικόνες"], ["Όλα τα δίκτυα που φιλοξενούμε", "200 προσχέδια AI τον μήνα", "Εισερχόμενα και αποτελέσματα"], ["Όλα όσα έχει το Pro", "500 προσχέδια AI τον μήνα", "Άρθρα στο δικό σου site"], ["Όλα όσα έχει το Writer", "1.500 προσχέδια AI τον μήνα", "Στηρίζει τον ανοιχτό κώδικα"]], "per": "τον μήνα", "per_y": "τον μήνα, ${y} τον χρόνο", "choose": "Διάλεξε {x}", "m_subject": "Πρώιμη πρόσβαση: {x}", "m_body": "Γεια,\n\nβάλτε με στη λίστα για πρώιμη πρόσβαση.\nΠρόγραμμα: {x}\n", "m_y": ", ετήσια χρέωση", "m_m": ", μηνιαία χρέωση"}</script>
 <script src="/app.js"></script>
 </body>
 </html>

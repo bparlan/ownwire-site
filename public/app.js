@@ -1,4 +1,5 @@
 'use strict';
+document.documentElement.classList.add('js');
 // Official simple-icons paths (CC0); Nostr and Lens are drawn initials, as in the app.
 const ICONS = {
     farcaster: "M18.24.24H5.76C2.5789.24 0 2.8188 0 6v12c0 3.1811 2.5789 5.76 5.76 5.76h12.48c3.1812 0 5.76-2.5789 5.76-5.76V6C24 2.8188 21.4212.24 18.24.24m.8155 17.1662v.504c.2868-.0256.5458.1905.5439.479v.5688h-5.1437v-.5688c-.0019-.2885.2576-.5047.5443-.479v-.504c0-.22.1525-.402.358-.458l-.0095-4.3645c-.1589-1.7366-1.6402-3.0979-3.4435-3.0979-1.8038 0-3.2846 1.3613-3.4435 3.0979l-.0096 4.3578c.2276.0424.5318.2083.5395.4648v.504c.2863-.0256.5457.1905.5438.479v.5688H4.3915v-.5688c-.0019-.2885.2575-.5047.5438-.479v-.504c0-.2529.2011-.4548.4536-.4724v-7.895h-.4905L4.2898 7.008l2.6405-.0005V5.0419h9.9495v1.9656h2.8219l-.6091 2.0314h-.4901v7.8949c.2519.0177.453.2195.453.4724",
@@ -20,6 +21,7 @@ const NAMES = {linkedin:'LinkedIn',x:'X',facebook_pages:T.fbpage,bluesky:'Bluesk
 const LIMIT = {linkedin:3000,x:280,facebook_pages:63206,bluesky:300,mastodon:500,threads:500,nostr:1000,farcaster:320,lens:1000};
 const icon = p => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="${p==='nostr'||p==='lens'?'evenodd':'nonzero'}" d="${ICONS[p]}"/></svg>`;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const sign = n => { const t = el('span'); t.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`; return t.firstChild; };
 const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.firstChild; };
 
 /* ---------- Approval demo ---------- */
@@ -34,12 +36,12 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
   const fresh = i => ({i, form:'short', edit:false, posted:false, text:{short:IDEAS[i].short,long:IDEAS[i].long}, state:{short:'review',long:'approved'}});
   let s = fresh(0);
 
-  const button = (label, cls, fn) => { const b = el('button', {type:'button', className:cls, textContent:label}); b.onclick = fn; return b; };
+  const button = (label, cls, fn, mark) => { const b = el('button', {type:'button', className:cls}, ...(mark ? [sign(mark)] : []), label); b.onclick = fn; return b; };
   // Rebuilding the card removes the pressed button, so focus moves to the next one.
   const say = (msg, focus) => { draw(); $('live').textContent = msg; if (focus) $('card').querySelector('textarea, .ctl button')?.focus({preventScroll:true}); };
 
   function draw() {
-    $('ideas').replaceChildren(...IDEAS.map((d, i) => { const b = button(d.t, '', () => { s = fresh(i); say(''); $('ideas').children[i].focus(); }); b.setAttribute('aria-pressed', i === s.i); return b; }));
+    $('ideas').replaceChildren(...IDEAS.map((d, i) => { const b = button(el('span', {textContent:d.t}), '', () => { s = fresh(i); say(''); $('ideas').children[i].focus(); }); b.setAttribute('aria-pressed', i === s.i); return b; }));
     $('forms').replaceChildren(...Object.entries(FORMS).map(([k, f], n) => {
       const b = button(f.name, '', () => { s.form = k; s.edit = false; say(''); $('forms').children[n].focus(); });
       b.setAttribute('aria-pressed', k === s.form);
@@ -47,7 +49,7 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
       return b; }));
     const f = FORMS[s.form], st = s.state[s.form], card = $('card');
     const counts = el('div', {className:'icons'});
-    const count = t => counts.replaceChildren(...f.to.map(p => { const n = size(p, t), x = el('span', {title:NAMES[p]}, badge(p), `${n}/${LIMIT[p]}`); if (n > LIMIT[p]) x.style.color = 'var(--hot)'; return x; }));
+    const count = t => counts.replaceChildren(...f.to.map(p => { const n = size(p, t), x = el('span', {title:NAMES[p]}, badge(p), `${n}/${LIMIT[p]}`); if (n > LIMIT[p]) { x.className = 'over'; x.style.color = 'var(--hot)'; } return x; }));
     count(s.text[s.form]);
     const ctl = el('div', {className:'ctl'});
     let body;
@@ -67,11 +69,11 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
       body = el('p', {className:'body', textContent:s.text[s.form]});
       if (s.posted) ctl.append(el('span', {className:'state' + (st === 'approved' ? '' : ' no'), textContent: st === 'approved' ? T.posted_ok : T.posted_no}), button(T.again, 'quiet', () => { s = fresh(s.i); say('', true); }));
       else if (st === 'review') ctl.append(
-        button(fill(T.approve, {n:f.to.length}), 'btn', () => { s.state[s.form] = 'approved'; const n = f.to.length; const other = s.form === 'short' ? 'long' : 'short'; const next = s.state[other] === 'review'; if (next) s.form = other; say(fill(T.queued, {n}) + (next ? T['next_' + other] : ''), true); }),
-        button(T.edit, 'quiet', () => { s.edit = true; say('', true); }),
-        button(T.drop, 'quiet', () => { s.state[s.form] = 'dropped'; say(T.dropped_say, true); }));
+        button(fill(T.approve, {n:f.to.length}), 'btn', () => { s.state[s.form] = 'approved'; const n = f.to.length; const other = s.form === 'short' ? 'long' : 'short'; const next = s.state[other] === 'review'; if (next) s.form = other; say(fill(T.queued, {n}) + (next ? T['next_' + other] : ''), true); }, 'check'),
+        button(T.edit, 'quiet', () => { s.edit = true; say('', true); }, 'edit'),
+        button(T.drop, 'quiet', () => { s.state[s.form] = 'dropped'; say(T.dropped_say, true); }, 'drop'));
       else ctl.append(el('span', {className:'state' + (st === 'dropped' ? ' no' : ''), textContent: st === 'dropped' ? T.dropped : T.approved}),
-        button(T.edit, 'quiet', () => { s.edit = true; say('', true); }), button(T.undo, 'quiet', () => { s.state[s.form] = 'review'; say(T.back, true); }));
+        button(T.edit, 'quiet', () => { s.edit = true; say('', true); }, 'edit'), button(T.undo, 'quiet', () => { s.state[s.form] = 'review'; say(T.back, true); }));
     }
     card.replaceChildren(counts, body, ctl);
     const q = Object.keys(WHEN).filter(p => Object.entries(FORMS).some(([k, x]) => x.to.includes(p) && s.state[k] === 'approved'));
@@ -101,21 +103,26 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
   $('pace').oninput = week; week();
 }
 
-/* ---------- Networks, plans ---------- */
+/* ---------- Plans ---------- */
 {
-  $('nets').innerHTML = Object.keys(NAMES).map(p => `<li>${icon(p)}<span>${NAMES[p]}</span></li>`).join('');
-
   const PLANS = [
     {n:'Lite', m:5, y:4, l:T.plans[0]},
     {n:'Pro', m:10, y:8, l:T.plans[1]},
     {n:'Writer', m:15, y:12, l:T.plans[2]},
+    {n:'Patron', m:50, y:40, l:T.plans[3]},
   ];
+  let shown = 'Pro'; // On a phone one plan shows at a time.
+  // Drawn once, with both prices in the same place, so nothing moves when the price changes.
+  const both = (m, y) => `<span class="m">${m}</span><span class="y">${y}</span>`;
+  $('plans').innerHTML = PLANS.map(p => `<div class="plan"><h3>${p.n}</h3><p class="price">${both('$' + p.m, '$' + p.y)}</p><p class="per">${both(T.per, fill(T.per_y, {y:p.y * 12}))}</p><ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn line" href="#join" data-plan="${p.n}"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg>${fill(T.choose, {x:p.n})}</a></div>`).join('');
+  const picks = PLANS.map(p => { const b = el('button', {type:'button'}, el('span', {textContent:p.n}), el('b')); b.onclick = () => { shown = p.n; plans(); }; $('pick').append(b); return b; });
   const plans = () => {
     const y = $('bill-y').checked;
-    $('plans').innerHTML = PLANS.map(p => `<div class="plan"><h3>${p.n}</h3><p class="price">$${y ? p.y : p.m}</p><p class="per">${y ? fill(T.per_y, {y:p.y * 12}) : T.per}</p><ul>${p.l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" href="#join" data-plan="${p.n}">${fill(T.choose, {x:p.n})}</a></div>`).join('');
+    $('plans').classList.toggle('year', y);
+    PLANS.forEach((p, i) => { picks[i].lastChild.textContent = `$${y ? p.y : p.m}`; picks[i].setAttribute('aria-pressed', p.n === shown); $('plans').children[i].classList.toggle('shown', p.n === shown); });
   };
   $('bill-m').onchange = $('bill-y').onchange = plans; plans();
-  $('plans').addEventListener('click', e => { const p = e.target.dataset.plan; if (p) { $('plan').value = p; $('plan').dispatchEvent(new Event('input', {bubbles:true})); } });
+  $('plans').addEventListener('click', e => { const p = e.target.closest('[data-plan]')?.dataset.plan; if (p) { $('plan').value = p; $('plan').dispatchEvent(new Event('input', {bubbles:true})); } });
 }
 
 /* ---------- Early access ---------- */
@@ -129,35 +136,100 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
   $('plan').addEventListener('input', mail); mail();
 }
 
-/* ---------- The wire ---------- */
+/* ---------- One idea, nine networks ---------- */
 {
-  const main = $('main'), svg = $('wire'), [dim, lit] = svg.querySelectorAll('path'), g = svg.querySelector('g');
-  const still = matchMedia('(prefers-reduced-motion:reduce)');
-  let pts = [], nodes = [], total = 0;
-  const lengthAt = y => { let L = 0; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; if (y1 > y) return L + Math.max(0, y - y0); L += Math.abs(x1 - x0) + Math.abs(y1 - y0); } return L; };
-  const paint = () => {
-    const o = main.getBoundingClientRect().top, y = still.matches ? 1e9 : innerHeight * .66 - o;
-    lit.style.strokeDashoffset = total - lengthAt(y);
-    nodes.forEach(([r, ny]) => r.classList.toggle('on', ny <= y));
+  const box = $('art'), P = Object.keys(NAMES), wide = matchMedia('(min-width:961px)');
+  const draw = () => {
+    const w = wide.matches, at = i => w ? 24 + i * 58 : 20 + i * 40;
+    const way = i => w ? `M196 256H300V${at(i)}H392` : `M180 88V122H${at(i)}V150`;
+    const ring = w ? '<circle class="ring" cx="110" cy="256" r="66" stroke-width="46"/>' : '<circle class="ring" cx="180" cy="46" r="31" stroke-width="21"/>';
+    const size = w ? 34 : 22;
+    box.innerHTML = `<svg viewBox="${w ? '0 0 440 512' : '0 0 360 184'}" aria-hidden="true">${P.map((p, i) => `<path class="way" d="${way(i)}"/>`).join('')}${P.map((p, i) => `<path class="run" pathLength="100" d="${way(i)}"/>`).join('')}${ring}${P.map((p, i) => `<svg class="ico" x="${w ? 404 : at(i) - 11}" y="${w ? at(i) - 17 : 158}" width="${size}" height="${size}" viewBox="0 0 24 24"><path fill-rule="${p === 'nostr' || p === 'lens' ? 'evenodd' : 'nonzero'}" d="${ICONS[p]}"/></svg>`).join('')}</svg>`;
   };
-  const lay = () => {
-    const o = main.getBoundingClientRect(), W = o.width, box = n => { const r = n.getBoundingClientRect(); return {l:r.left - o.left, r:r.right - o.left, t:r.top - o.top, b:r.bottom - o.top, h:r.height}; };
-    const strip = box($('nets')), inset = parseFloat(getComputedStyle($('top')).paddingLeft), gap = Math.min(34, inset / 2);
-    const X = {l:inset - gap, r:W - inset + gap};
-    const secs = [...main.querySelectorAll('[data-side]')];
-    let x = X.r; pts = [[strip.l, strip.t + strip.h / 2], [x, strip.t + strip.h / 2]]; g.replaceChildren(); nodes = [];
-    secs.forEach(sec => {
-      const b = box(sec), nx = X[sec.dataset.side], h = box(sec.querySelector('h2')), ny = h.t + parseFloat(getComputedStyle(sec.querySelector('h2')).fontSize) * .54;
-      const turn = b.t + 28;
-      if (nx !== x) { pts.push([x, turn], [nx, turn]); x = nx; }
-      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      for (const [k, v] of Object.entries({x:x - 5, y:ny - 5, width:10, height:10})) r.setAttribute(k, v);
-      g.append(r); nodes.push([r, ny]);
-    });
-    const end = box($('join')); pts.push([x, end.b]);
-    const d = 'M' + pts.map(p => p.map(Math.round).join(' ')).join('L');
-    dim.setAttribute('d', d); lit.setAttribute('d', d); total = lit.getTotalLength(); lit.style.strokeDasharray = total; paint();
+  wide.onchange = draw; draw();
+}
+
+/* ---------- The line for the agent ---------- */
+{
+  const cmd = $('cmd'), label = $('copyl'), first = label.textContent, tabs = [...$('tabs').children];
+  tabs.forEach(b => { b.onclick = () => { tabs.forEach(x => x.setAttribute('aria-pressed', x === b)); cmd.textContent = b.dataset.run ? `${b.dataset.run} "${cmd.dataset.prompt}"` : cmd.dataset.prompt; label.textContent = first; }; });
+  const mark = n => $('copy').querySelector('use').setAttribute('href', '#i-' + n);
+  let timer;
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(cmd.textContent); label.textContent = T.copied; mark('check'); }
+    catch { getSelection().selectAllChildren(cmd); label.textContent = T.select; }
+    clearTimeout(timer); timer = setTimeout(() => { label.textContent = first; mark('copy'); }, 2500);
   };
-  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; paint(); }); }, {passive:true});
-  const watch = new ResizeObserver(lay); watch.observe(main); document.fonts?.ready.then(lay);
+}
+
+/* ---------- Setup demo: it plays by itself and waits where the person decides ---------- */
+const playSetup = (() => {
+  const log = $('log'), turn = $('turn'), meter = [...$('meter').children], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let n = 0, started = false;
+  const line = (who, text) => { log.append(el('p', {className:who}, who === 'ok' ? sign('check') : el('i', {ariaHidden:'true', textContent: who === 'you' ? '>' : '●'}), el('span', {textContent:text}))); log.scrollTop = log.scrollHeight; };
+  const ask = (label, note, fn) => { const b = el('button', {type:'button', className:'btn', textContent:label}); b.onclick = () => { const had = document.activeElement === b; turn.replaceChildren(); fn(); if (had) { log.tabIndex = -1; log.focus({preventScroll:true}); } }; turn.replaceChildren(...(note ? [el('span', {textContent:note})] : []), b); };
+  const step = () => {
+    if (n >= T.term.length) { ask(T.replay, '', () => { n = 0; log.replaceChildren(); step(); }); return; }
+    const [at, who, text, answer] = T.term[n++];
+    meter.forEach((m, i) => m.classList.toggle('on', i <= at));
+    line(who, text);
+    if (answer) ask(answer, T.turn, () => { line('you', answer); setTimeout(step, calm.matches ? 0 : 700); });
+    else setTimeout(step, calm.matches ? 0 : 950);
+  };
+  return () => { if (!started) { started = true; step(); } };
+})();
+
+/* ---------- Moving from screen to screen ---------- */
+// Phones use the browser's own snapping. Wheel and trackpad are handled here, because browsers
+// pull a soft swipe back to where it started and let a hard one skip a screen.
+{
+  const root = document.documentElement, scenes = [...document.querySelectorAll('.scene')], stops = [...scenes, $('end')];
+  const next = $('next'), go = next.querySelector('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const nextLabel = next.getAttribute('aria-label');
+  const dots = scenes.map(s => { const a = el('a', {href:'#' + s.id, ariaLabel:s.querySelector('h1,h2').textContent}); $('rail').append(a); return a; });
+  let now = 0;
+  const top = s => s.getBoundingClientRect().top;
+  const max = () => root.scrollHeight - innerHeight;
+  const place = () => {
+    const end = scrollY >= max() - 4;
+    now = end ? stops.length - 1 : scenes.reduce((k, s, i) => top(s) <= innerHeight * .45 ? i : k, 0);
+    dots.forEach((d, i) => { d.classList.toggle('past', i <= now); if (i === Math.min(now, scenes.length - 1)) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    go.style.strokeDashoffset = 100 - 100 * Math.min(1, scrollY / Math.max(1, max()));
+    next.classList.toggle('up', end); next.setAttribute('aria-label', end ? next.dataset.top : nextLabel);
+    // Each mark takes its colour from the screen right behind it, also halfway between two screens.
+    const areas = [['light', $('pricing')], ['onred', $('join')]].map(([c, s]) => [c, s.getBoundingClientRect()]);
+    [...dots, next].map(n => [n, n.getBoundingClientRect()]).forEach(([n, r]) => { const y = r.top + r.height / 2; areas.forEach(([c, a]) => n.classList.toggle(c, y >= a.top && y < a.bottom)); });
+  };
+  const move = i => { const s = stops[Math.max(0, Math.min(stops.length - 1, i))]; s.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: s.id === 'end' ? 'end' : 'start'}); };
+  next.onclick = () => move(now === stops.length - 1 ? 0 : now + 1);
+
+  // Snapping is strict only while every screen fits. Large text or a low window gets normal scrolling.
+  const fit = () => { root.classList.toggle('snap', scenes.every(s => s.scrollHeight <= innerHeight + 2)); place(); };
+  const sizes = new ResizeObserver(fit); scenes.forEach(s => sizes.observe(s)); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+  let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; place(); }); }, {passive:true});
+
+  // One swipe or one wheel notch is one step, soft or hard. After a swipe the trackpad keeps sending a
+  // fading tail for about a second: that is not a new swipe, unless it clearly rises again.
+  let sum = 0, done = false, last = 0, size = 0, low = 0, rise = 0, fall = 0, same = 0, fell = false, lock = 0, aim = 0;
+  const stepBy = (t, way) => { aim = Math.max(0, Math.min(stops.length - 1, (t < lock + 400 ? aim : now) + way)); lock = t + 400; move(aim); };
+  addEventListener('wheel', e => {
+    if (!root.classList.contains('snap') || calm.matches || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const t = performance.now(), d = Math.abs(e.deltaY), way = Math.sign(e.deltaY);
+    const quiet = t - last > 140;
+    // A box with more text in it scrolls first, but only if the swipe started there.
+    for (let n = e.target; n instanceof Element && n !== document.body; n = n.parentElement)
+      if (n.scrollHeight > n.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(n).overflowY) && (way > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) { if (quiet || !done) { last = t; done = false; sum = 0; return; } }
+    e.preventDefault();
+    if (!d) return;
+    same = d === size && (e.deltaMode || d >= 50) ? same + 1 : 0; // a mouse wheel that keeps turning
+    if (d > size) { rise++; fall = 0; } else if (d < size) { fall++; rise = 0; }
+    if (fall >= 3) { if (!fell) low = d; fell = true; }
+    if (fell) low = Math.min(low, d);
+    if (quiet || (sum && way !== Math.sign(sum)) || (fell && rise >= 2 && d > low * 1.6 + 3) || (same >= 3 && t > lock + 300)) { sum = 0; done = false; fell = false; rise = 0; }
+    last = t; size = d; sum += e.deltaY;
+    if (!done && (e.deltaMode || Math.abs(sum) >= 4) && t > lock) { done = true; stepBy(t, way); }
+  }, {passive:false});
+
+  const seen = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); if (x.target.id === 'agent') playSetup(); } }), {threshold:.2});
+  scenes.forEach(s => seen.observe(s));
 }

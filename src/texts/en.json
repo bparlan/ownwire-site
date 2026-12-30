@@ -1,5 +1,7 @@
 {
 "html": {
+"said_lead": "Numbers, links and brands that aren’t in your note are marked before you approve.", "more_h": "More than posting.", "more_fine": "All of it is in the self-hosted app today.", "t1": "Hot topics", "d1": "Finds what people discuss, when you ask.", "t2": "Telegram", "d2": "Send your own bot a thought. It becomes a note.", "t3": "A daily question", "d3": "One question a day, so ideas keep coming.", "t4": "Your website", "d4": "Shares what you already published.", "t5": "Articles", "d5": "Write, approve and publish on your own site.", "t6": "Images", "d6": "Fitted to each network, with alt text.", "t7": "Inbox", "d7": "Replies and mentions in one place.", "t8": "Statistics", "d8": "See which posts, ideas and networks work.",
+"nav_agent": "Agent setup", "hero_agent": "Set it up with your agent", "art": "One idea travels along a wire to nine networks", "agent_h": "One line. Your agent sets it up.", "agent_lead": "It installs, asks and drafts. You sign in and approve.", "agent_tabs": "Choose your agent", "agent_any": "Any agent", "copy": "Copy", "prompt": "Read https://ownwire.app/agent.md and set up ownwire with me", "agent_fine": "The demo is a preview. Today this line sets up the self-hosted version, on macOS or Linux.", "agent_read": "See what your agent reads", "term_label": "Demo: setting up with an agent", "fact1": "Runs on your own computer", "fact2": "Every post proven by its link", "fact3": "Open source, AGPL-3.0", "made": "Peace. The maker’s website", "rail": "Sections", "next": "Next section",
 "code": "en", "url": "/", "share": "/share.png",
 "title": "ownwire: your ideas never log off",
 "desc": "Write an idea once. ownwire shapes it for every network, you approve it, and it keeps posting for months.",
@@ -14,7 +16,7 @@
 "demo_label": "Demo: approve a post", "ideas_label": "Choose a sample idea", "forms_label": "Choose a text", "queue": "Queue", "skip_week": "Skip a week",
 "week_h": "A few ideas fill your week.", "pace": "New ideas a week", "week_fine": "Sample week on five networks.",
 "slogan": "Write once. Exist everywhere.",
-"said_h": "It flags what you never said.", "note": "Your note", "note_text": "Spoke at the design meetup last night. Main point: put your price on the first page. Good questions after.", "draft": "The draft",
+"said_h": "If AI adds a fact, you see it.", "note": "Your note", "note_text": "Spoke at the design meetup last night. Main point: put your price on the first page. Good questions after.", "draft": "The AI draft",
 "draft_text": "Last night I spoke to {f1}200{/f} people at the design meetup. My main point: put your price on the first page. Clients decide {f2}40%{/f} faster. Slides at {f3}myslides.example{/f}",
 "f1": "Number: your note doesn’t say how many people came.", "f2": "Number: your note has no figure like this one.", "f3": "Link: your note doesn’t contain this address.",
 "why": "Select a red part to see why.",
@@ -41,6 +43,7 @@
 ["Changes", "If this changes, for example when a sign-up form is added, this page changes first. Last updated 30 December 2026."]]
 },
 "app": {
+"copied": "Copied", "select": "Select and copy", "turn": "Your turn", "replay": "Play again", "term": [[0, "you", "Read ownwire.app/agent.md and set up ownwire with me."], [0, "bot", "Reading the guide."], [0, "ok", "Installed. Posting is off."], [1, "bot", "Which networks first?", "Mastodon, Bluesky, Threads"], [1, "bot", "Sign in on each network’s own page. Your password never comes to me.", "Sign in"], [1, "ok", "3 networks connected."], [2, "bot", "What did you tell a client this week?", "“Put your price on the first page.”"], [2, "ok", "3 drafts, in your words. Nothing added."], [3, "bot", "Read them. Approving is your part.", "Approve 3 drafts"], [4, "ok", "First post: Tuesday, 09:10."], [4, "bot", "All set. You can log off."]],
 "fbpage": "Facebook Page", "short": "Short text", "long": "Long text", "approved_s": "approved", "dropped_s": "dropped",
 "ideas": [
 {"t": "The question before every proposal", "short": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nIf the answer is “not much”, I tell them to keep their money.", "long": "Before I write a proposal, I ask one question: what happens if you do nothing?\n\nSometimes the answer is “not much”. Then I tell them to keep their money, and we part as friends.\n\nTwo of those people came back later, with a project that mattered."},
@@ -56,7 +59,7 @@
 "queue": "Queue", "q_posted": "{n} posted", "q_in": "{n} in the queue", "posted": "Posted", "empty": "Empty. Only approved texts get in.",
 "done": "One at a time, each one confirmed by its own link.",
 "pace1": "1 idea, {p} posts", "pace": "{n} ideas, {p} posts", "idea": "idea",
-"plans": [["Five networks","60 AI drafts a month","Review, schedule, images"],["Every hosted network","200 AI drafts a month","Inbox and results"],["Everything in Pro","500 AI drafts a month","Articles on your own website"]],
+"plans": [["Five networks","60 AI drafts a month","Review, schedule, images"],["Every hosted network","200 AI drafts a month","Inbox and results"],["Everything in Pro","500 AI drafts a month","Articles on your own website"],["Everything in Writer", "1,500 AI drafts a month", "Helps keep the code open"]],
 "per": "a month", "per_y": "a month, ${y} billed yearly", "choose": "Choose {x}",
 "m_subject": "Early access: {x}", "m_body": "Hi,\n\nplease add me to the early-access list.\nPlan: {x}\n", "m_y": ", billed yearly", "m_m": ", billed monthly"
 }}

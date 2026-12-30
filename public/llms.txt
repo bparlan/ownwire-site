@@ -1,0 +1,8 @@
+# ownwire
+
+> A personal publishing agent for one person. Write an idea once, approve a text for each social network, and it keeps posting for months.
+
+- [Set up with an AI agent](https://ownwire.app/agent.md): step-by-step guide for agents, self-hosted version
+- [Source code](https://github.com/bparlan/darkwire): AGPL-3.0, older name Darkwire
+- [Website](https://ownwire.app/): demo, planned prices, questions
+- [Privacy](https://ownwire.app/privacy.html)
