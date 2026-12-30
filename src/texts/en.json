@@ -35,7 +35,7 @@
 "mail_fine": "Opens your email app with a short message to send. Or write to {mail}.",
 "privacy": "Privacy", "source": "Source code", "back": "Back to top",
 "p_title": "Privacy at ownwire", "p_desc": "What ownwire.app does with your data: no cookies, no tracking, and email only if you write.",
-"p_body": [["", "This page covers the website ownwire.app. It has no cookies of its own, no analytics, no ads and no sign-up form. Fonts and images come from this site, not from other companies."],
+"p_body": [["", "This page covers the website ownwire.app, run by Barış Parlan. It has no cookies of its own, no analytics, no ads and no sign-up form. Fonts and images come from this site, not from other companies."],
 ["When you visit", "To show you a page, your browser sends its IP address and some technical details. Two companies handle them for us: Cloudflare, which delivers and protects the site, and IONOS, which rents us the server. Cloudflare may use this data to block attacks."],
 ["When you write to us", "The “Join by email” button opens your own email app. If you send the message, we receive your address and what you wrote. The mailbox is at IONOS. We use your message to answer you and to tell you about early access, and for nothing else."],
 ["The demo", "Everything you type in the demo stays in your browser and is gone when you close the page."],

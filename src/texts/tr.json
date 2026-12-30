@@ -35,7 +35,7 @@
 "mail_fine": "E-posta uygulamanda kısa, hazır bir mesaj açılır. İstersen doğrudan yaz: {mail}.",
 "privacy": "Gizlilik", "source": "Kaynak kod", "back": "Başa dön",
 "p_title": "ownwire gizlilik", "p_desc": "ownwire.app verilerinle ne yapar: çerez yok, takip yok, e-posta yalnızca sen yazarsan.",
-"p_body": [["", "Bu sayfa ownwire.app sitesi içindir. Sitenin kendi çerezi, ziyaret analizi, reklamı ve kayıt formu yok. Yazı tipleri ve görseller başka şirketlerden değil, bu siteden gelir."],
+"p_body": [["", "Bu sayfa ownwire.app sitesi içindir. Siteyi Barış Parlan yönetir. Sitenin kendi çerezi, ziyaret analizi, reklamı ve kayıt formu yok. Yazı tipleri ve görseller başka şirketlerden değil, bu siteden gelir."],
 ["Siteyi ziyaret ettiğinde", "Sana bir sayfa gösterebilmemiz için tarayıcın IP adresini ve bazı teknik bilgileri gönderir. Bunları bizim için iki şirket işler: siteyi sunan ve koruyan Cloudflare ile sunucuyu kiraladığımız IONOS. Cloudflare bu bilgileri saldırıları engellemek için kullanabilir."],
 ["Bize yazdığında", "“E-postayla katıl” düğmesi kendi e-posta uygulamanı açar. Mesajı gönderirsen adresin ve yazdıkların bize ulaşır. Posta kutusu IONOS’ta. Mesajını sana cevap vermek ve erken erişimi haber vermek için kullanırız, başka hiçbir şey için değil."],
 ["Demo", "Demoda yazdığın her şey tarayıcında kalır ve sayfayı kapatınca silinir."],
