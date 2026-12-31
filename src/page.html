@@ -52,7 +52,7 @@
     <h2>{{agent_h}}</h2>
     <p class="lead">{{agent_lead}}</p>
     <div class="cmd">
-      <div class="tabs" id="tabs" role="group" aria-label="{{agent_tabs}}"><button type="button" data-run="claude" aria-pressed="true">Claude Code</button><button type="button" data-run="codex" aria-pressed="false">Codex</button><button type="button" data-run="" aria-pressed="false">{{agent_any}}</button></div>
+      <div class="tabs" id="tabs" role="group" aria-label="{{agent_tabs}}"><button type="button" data-run="claude" aria-pressed="true">Claude Code</button><button type="button" data-run="codex" aria-pressed="false">Codex</button><button type="button" data-run="pi" aria-pressed="false">Pi</button><button type="button" data-run="omp" aria-pressed="false">omp</button><button type="button" data-run="" aria-pressed="false">{{agent_any}}</button></div>
       <div class="copy"><code id="cmd" data-prompt="{{prompt}}">claude "{{prompt}}"</code><button type="button" id="copy" class="btn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyl" role="status">{{copy}}</span></button></div>
     </div>
     <p class="fine">{{agent_fine}} <a href="/agent.md">{{agent_read}}</a></p>
@@ -89,7 +89,7 @@
       <p>{{note_text}}</p></figure>
     <figure class="draft"><figcaption>{{draft}}</figcaption>
       <p>{{draft_text}}</p>
-      <p class="why" id="why" role="status">{{why}}</p></figure>
+      <p class="why">{{why}}</p></figure>
   </div>
 </section>
 
@@ -153,13 +153,18 @@
     <label for="plan">{{plan}}</label><select id="plan" name="plan"><option>Lite</option><option selected>Pro</option><option>Writer</option><option>Patron</option><option value="Self-hosted">{{self_plan}}</option></select>
     <a class="btn" id="mail" href="mailto:hello@ownwire.app"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>{{mail_btn}}</a>
     <p class="fine">{{mail_fine}}</p>
+    <div class="letter">
+      <p id="letter-p">{{letter_p}}</p>
+      <p class="fine" id="letter-f">{{letter_fine}}</p>
+      <a class="btn" href="https://lists.bparlan.com/subscription/form#ownwire" aria-describedby="letter-p letter-f">{{letter_btn}}</a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer id="end"><p class="big" aria-hidden="true"><b>OWN</b><span>WIRE</span></p>
 <p class="sign"><a href="https://bparlan.com" rel="author" aria-label="{{made}}"><svg class="i" aria-hidden="true"><use href="#i-peace"/></svg></a></p>
-<p class="foot"><a href="{{url}}privacy.html">{{privacy}}</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>{{source}}</a><span>© 2027 <span class="name"><b>own</b>wire</span></span></p></footer>
+<p class="foot"><a href="https://lists.bparlan.com/subscription/form#ownwire">{{letter_link}}</a><a href="{{url}}privacy.html">{{privacy}}</a><a href="mailto:hello@ownwire.app">hello@ownwire.app</a><a href="https://github.com/bparlan/darkwire"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>{{source}}</a><span>© 2027 <span class="name"><b>own</b>wire</span></span></p></footer>
 
 <nav class="rail" id="rail" aria-label="{{rail}}"></nav>
 <button type="button" class="next" id="next" aria-label="{{next}}" data-top="{{back}}"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><circle class="go" cx="28" cy="28" r="25" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>

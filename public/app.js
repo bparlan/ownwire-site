@@ -85,12 +85,6 @@ const badge = p => { const t = el('span'); t.innerHTML = icon(p); return t.first
   draw();
 }
 
-/* ---------- Marked claims ---------- */
-{
-  const flags = [...document.querySelectorAll('.flag')];
-  flags.forEach(b => { b.setAttribute('aria-pressed', false); b.onclick = () => { flags.forEach(x => x.setAttribute('aria-pressed', x === b)); $('why').textContent = b.dataset.why; }; });
-}
-
 /* ---------- Sample week ---------- */
 {
   const DAYS = T.days, NETS = ['linkedin','x','bluesky','mastodon','threads'], TIMES = ['09:10','12:30','15:45','18:20','20:05','21:15'];

@@ -4,7 +4,6 @@ src/texts/<language>.json holds all texts, src/page.html and src/privacy.html th
 """
 import json
 import re
-from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -42,9 +41,7 @@ def render(template, values):
 
 for code, texts in LANGS.items():
     t = texts["html"]
-    draft = t["draft_text"].replace("{/f}", "</button>")
-    for n in "123":
-        draft = draft.replace(f"{{f{n}}}", f'<button type="button" class="flag" data-why="{escape(t["f" + n])}">')
+    draft = t["draft_text"].replace("{f}", "<mark>").replace("{/f}", "</mark>")
     faq = "\n".join(
         f'    <details name="faq"{" open" if n == 1 else ""}><summary>{t[f"q{n}"]}</summary><p>{t[f"a{n}"]}</p></details>'
         for n in range(1, 6)
