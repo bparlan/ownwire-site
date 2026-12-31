@@ -190,9 +190,11 @@ const playSetup = (() => {
   let now = 0;
   const top = s => s.getBoundingClientRect().top;
   const max = () => root.scrollHeight - innerHeight;
+  // A screen is as tall as the phone without its address bar, so it can be taller than what shows right now.
+  const fits = s => s.offsetHeight <= parseFloat(getComputedStyle(s).minHeight) + 2;
   const place = () => {
-    const end = scrollY >= max() - 4;
-    now = end ? stops.length - 1 : scenes.reduce((k, s, i) => top(s) <= innerHeight * .45 ? i : k, 0);
+    now = stops.reduce((k, s, i) => top(s) <= innerHeight * .45 ? i : k, 0);
+    const end = now === stops.length - 1;
     dots.forEach((d, i) => { d.classList.toggle('past', i <= now); if (i === Math.min(now, scenes.length - 1)) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     go.style.strokeDashoffset = 100 - 100 * Math.min(1, scrollY / Math.max(1, max()));
     next.classList.toggle('up', end); next.setAttribute('aria-label', end ? next.dataset.top : nextLabel);
@@ -200,11 +202,11 @@ const playSetup = (() => {
     const areas = [['light', $('pricing')], ['onred', $('join')]].map(([c, s]) => [c, s.getBoundingClientRect()]);
     [...dots, next].map(n => [n, n.getBoundingClientRect()]).forEach(([n, r]) => { const y = r.top + r.height / 2; areas.forEach(([c, a]) => n.classList.toggle(c, y >= a.top && y < a.bottom)); });
   };
-  const move = i => { const s = stops[Math.max(0, Math.min(stops.length - 1, i))]; s.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: s.id === 'end' ? 'end' : 'start'}); };
+  const move = i => stops[Math.max(0, Math.min(stops.length - 1, i))].scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'start'});
   next.onclick = () => move(now === stops.length - 1 ? 0 : now + 1);
 
   // Snapping is strict only while every screen fits. Large text or a low window gets normal scrolling.
-  const fit = () => { root.classList.toggle('snap', scenes.every(s => s.scrollHeight <= innerHeight + 2)); place(); };
+  const fit = () => { root.classList.toggle('snap', stops.every(fits)); place(); };
   const sizes = new ResizeObserver(fit); scenes.forEach(s => sizes.observe(s)); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; place(); }); }, {passive:true});
 

@@ -9,7 +9,7 @@
 "og_desc": "Write once. Exist everywhere. ownwire shapes your idea for every network, you approve it, and it keeps posting for months.",
 "skip": "Skip to content", "top": "ownwire, top of page", "home": "ownwire, home", "nav": "Page", "langs": "Language",
 "nav_try": "Try it", "nav_price": "Pricing", "nav_faq": "Questions", "join": "Join early access", "join_short": "Join",
-"h1": "Your ideas never&nbsp;log&nbsp;off.",
+"h1": "Your ideas <span class=\"nb\">never log&nbsp;off.</span>",
 "lead": "Write an idea. {name} shapes it for every network, you approve it, and it keeps posting for months.",
 "from": "From $5 a month",
 "try_h": "You approve every word.", "try_lead": "Two texts to read. Nine posts ready.", "try_fine": "Try it. The demo posts nothing.",
